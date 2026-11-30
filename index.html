@@ -235,6 +235,72 @@ footer p{font-size:12px;color:var(--text3)}
 @media(max-width:1100px){.proj-grid{grid-template-columns:1fr}.proj-card.featured{grid-column:span 1}.skills-grid{grid-template-columns:repeat(2,1fr)}.about-wrap{grid-template-columns:1fr;gap:40px}.contact-wrap{grid-template-columns:1fr;gap:40px}nav{padding:0 24px}section{padding:72px 24px}.home-hero-inner{padding-left:24px;padding-right:24px}}
 @media(max-width:640px){.nav-cta{display:none}}
 @media(max-width:640px){.nav-links:not(.open){display:none}.nav-toggle{display:flex;align-items:center;justify-content:center}.intro-bar{flex-wrap:wrap;padding:18px}.intro-actions{width:100%}.impact-strip{flex-direction:column}.impact-item{border-right:none;border-bottom:1px solid var(--border)}.impact-item:last-child{border-bottom:none}.skills-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:8px;text-align:center}.home-hero-inner{padding-bottom:56px;max-width:100%}.home-hero-scrim{background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.22) 100%)}}
+
+/* Prototype comps via ?comp=1|2|3|all — CSS-only; not a ship theme */
+html[data-comp="1"],html[data-comp="all"]{--text4:#8a8a90}
+html[data-comp="1"] .nav-cta,
+html[data-comp="1"] .intro-btn.primary,
+html[data-comp="1"] .about-resume,
+html[data-comp="1"] .c-panel-btn:not(.out),
+html[data-comp="1"] .skip-link,
+html[data-comp="all"] .nav-cta,
+html[data-comp="all"] .intro-btn.primary,
+html[data-comp="all"] .about-resume,
+html[data-comp="all"] .c-panel-btn:not(.out),
+html[data-comp="all"] .skip-link{color:#0a0a0a}
+html[data-comp="1"] .filter-chip.active,
+html[data-comp="all"] .filter-chip.active{color:#0a0a0a}
+
+html[data-comp="2"] .impact-lbl,
+html[data-comp="2"] .proj-num,
+html[data-comp="2"] .metric,
+html[data-comp="2"] .tag,
+html[data-comp="2"] .skill-col-title,
+html[data-comp="2"] .c-lbl,
+html[data-comp="2"] .exp-sub-title,
+html[data-comp="all"] .impact-lbl,
+html[data-comp="all"] .proj-num,
+html[data-comp="all"] .metric,
+html[data-comp="all"] .tag,
+html[data-comp="all"] .skill-col-title,
+html[data-comp="all"] .c-lbl,
+html[data-comp="all"] .exp-sub-title{font-size:12px}
+html[data-comp="2"] .intro-role,
+html[data-comp="2"] .s-sub,
+html[data-comp="2"] .proj-desc,
+html[data-comp="2"] .about-p,
+html[data-comp="2"] .skill-item,
+html[data-comp="2"] .exp-buls li,
+html[data-comp="2"] .c-panel-p,
+html[data-comp="2"] .home-support,
+html[data-comp="all"] .intro-role,
+html[data-comp="all"] .s-sub,
+html[data-comp="all"] .proj-desc,
+html[data-comp="all"] .about-p,
+html[data-comp="all"] .skill-item,
+html[data-comp="all"] .exp-buls li,
+html[data-comp="all"] .c-panel-p,
+html[data-comp="all"] .home-support{font-weight:400}
+
+/* Comp 3: drop status glow; distill projects fold (no impact strip; underline filters) */
+html[data-comp="3"] .chip-dot,
+html[data-comp="all"] .chip-dot{box-shadow:none}
+html[data-comp="3"] .s-hdr .impact-strip,
+html[data-comp="all"] .s-hdr .impact-strip{display:none}
+html[data-comp="3"] .s-hdr,
+html[data-comp="all"] .s-hdr{margin-bottom:28px}
+html[data-comp="3"] .filter-bar,
+html[data-comp="all"] .filter-bar{gap:4px 18px;margin-bottom:22px;border-bottom:1px solid var(--border);padding-bottom:12px}
+html[data-comp="3"] .filter-chip,
+html[data-comp="all"] .filter-chip{
+  background:transparent;border:0;border-radius:0;padding:4px 0;color:var(--text3);font-size:13px
+}
+html[data-comp="3"] .filter-chip:hover,
+html[data-comp="all"] .filter-chip:hover{color:var(--text)}
+html[data-comp="3"] .filter-chip.active,
+html[data-comp="all"] .filter-chip.active{
+  background:transparent;border:0;color:var(--text);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0
+}
 </style>
 </head>
 <body>
@@ -532,6 +598,10 @@ footer p{font-size:12px;color:var(--text3)}
 </footer>
 
 <script>
+(function(){
+  var c=new URLSearchParams(location.search).get('comp');
+  if(c==='1'||c==='2'||c==='3'||c==='all')document.documentElement.dataset.comp=c;
+})();
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
