@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Towed-Sensor Winch &amp; Light Sensor — Luis Garcia</title>
-<meta name="description" content="Bench prototype of a cable winch and towed light sensor for AIAA Design/Build/Fly Mission 3: SolidWorks design, 3D-printed hardware, redesign for assembly.">
+<meta name="description" content="MEMS 4110 bench prototype: motor-driven winch and towed light sensor — final build tested, all three goals met in filmed trials, Dec 2026.">
 <link rel="canonical" href="https://luisg54.github.io/engineering-portfolio/project-winch.html">
 <meta property="og:title" content="Towed-Sensor Winch &amp; Light Sensor — Luis Garcia">
-<meta property="og:description" content="Bench prototype of a cable winch and towed light sensor for AIAA Design/Build/Fly Mission 3: SolidWorks design, 3D-printed hardware, redesign for assembly.">
-<meta property="og:image" content="https://luisg54.github.io/engineering-portfolio/images/m3-system-hero.jpg?v=2026-11-17">
+<meta property="og:description" content="MEMS 4110 bench prototype: motor-driven winch and towed light sensor — final build tested, all three goals met in filmed trials, Dec 2026.">
+<meta property="og:image" content="https://luisg54.github.io/engineering-portfolio/images/m3-final-hero.jpg">
 <meta property="og:url" content="https://luisg54.github.io/engineering-portfolio/project-winch.html">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .proj-hero-name{font-size:clamp(24px,3.4vw,44px);font-weight:600;color:#fff;letter-spacing:-.03em;line-height:1.1}
 .media-notice{margin:0;font-size:12px;color:var(--text3);letter-spacing:.02em;line-height:1.45}
 .status-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,179,0,0.12);border:1px solid rgba(255,179,0,0.25);border-radius:10px;padding:5px 14px;font-size:12px;font-weight:500;color:var(--amber);}
+.status-pill.ok{background:var(--green2);border-color:rgba(48,209,88,.25);color:var(--green)}
 .status-dot{width:5px;height:5px;background:var(--amber);border-radius:50%;box-shadow:none}
+.status-pill.ok .status-dot{background:var(--green);box-shadow:none}
+.media-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
+.media-loop{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.media-loop video{width:100%;height:auto;display:block;aspect-ratio:3/4;object-fit:cover;background:#000}
+.media-loop.wide video{aspect-ratio:16/9;object-fit:contain;background:#0a0a0a}
+.section-breakout{width:min(1120px,calc(100vw - 64px));margin-left:calc(50% - min(560px,50vw - 32px));margin-bottom:56px}
+.explode-showcase{display:flex;flex-direction:column;gap:28px;margin-top:8px}
+.explode-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.explode-card video{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:contain;background:#070809}
+.explode-card .media-cap{padding:14px 18px 16px;font-size:13px}
+.media-cap{padding:12px 16px 14px;font-size:12px;color:var(--text3);line-height:1.55;border-top:1px solid var(--border)}
+.media-cap b{color:var(--text2);font-weight:500}
+.draw-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.draw-strip a{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;text-decoration:none}
+.draw-strip img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#eef0f2}
+.draw-strip span{display:block;padding:10px 12px 12px;font-size:11px;color:var(--text3);line-height:1.45;border-top:1px solid var(--border)}
 .proj-content{max-width:960px;margin:0 auto;padding:64px 44px 96px}
 .proj-section{margin-bottom:56px}
 .proj-section-label{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
@@ -106,8 +123,8 @@ footer p{font-size:12px;color:var(--text3)}
   .fade{opacity:1 !important;transform:none !important}
 }
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-@media(max-width:900px){.metrics-row{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){nav{padding:0 20px}.proj-hero-title{padding:20px}.proj-hero img{height:340px;max-height:none !important}.hero-badge{display:none !important}.proj-content{padding:40px 20px 72px}.spec-grid{grid-template-columns:1fr}.gallery,.gallery.cols3,.compare{grid-template-columns:1fr}.metrics-row{gap:8px}.big-metric{padding:16px 16px}.big-metric-num{font-size:22px}.phase-table{font-size:12px}.phase-table td,.phase-table th{padding:10px 12px}.phase-table thead{display:none}.phase-table tr{display:block;border-bottom:1px solid var(--border)}.phase-table tr:last-child{border-bottom:none}.phase-table td{display:block;border-bottom:none;padding:4px 14px}.phase-table td:first-child{padding-top:14px}.phase-table td:last-child{padding-bottom:14px}footer{flex-direction:column;gap:8px}}</style>
+@media(max-width:900px){.metrics-row{grid-template-columns:repeat(2,1fr)}.draw-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){nav{padding:0 20px}.proj-hero-title{padding:20px}.proj-hero img{height:340px;max-height:none !important}.hero-badge{display:none !important}.proj-content{padding:40px 20px 72px}.section-breakout{width:100%;margin-left:0}.spec-grid{grid-template-columns:1fr}.gallery,.gallery.cols3,.compare,.media-row,.draw-strip{grid-template-columns:1fr}.metrics-row{gap:8px}.big-metric{padding:16px 16px}.big-metric-num{font-size:22px}.phase-table{font-size:12px}.phase-table td,.phase-table th{padding:10px 12px}.phase-table thead{display:none}.phase-table tr{display:block;border-bottom:1px solid var(--border)}.phase-table tr:last-child{border-bottom:none}.phase-table td{display:block;border-bottom:none;padding:4px 14px}.phase-table td:first-child{padding-top:14px}.phase-table td:last-child{padding-bottom:14px}footer{flex-direction:column;gap:8px}}</style>
 </head>
 <body>
 <nav>
@@ -116,16 +133,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <a href="index.html#contact" class="nav-cta">Contact</a>
 </nav>
 
-<div class="proj-hero" style="margin-top:52px;position:relative;overflow:hidden;background:#fff">
-  <img src="images/m3-system-hero.jpg?v=2026-11-17" alt="SolidWorks isometric of the compact winch module, revision O: black printed frames, grey gear train and yellow tether on the drum, the controller breadboard on its deck, and the orange rev E2 sensor docked under the bellmouth" width="1800" height="690" style="width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1800/690;height:auto;object-fit:contain;display:block" fetchpriority="high">
+<div class="proj-hero" style="margin-top:52px;position:relative;overflow:hidden;background:#000">
+  <img src="images/m3-final-hero.jpg" alt="CAD render of the final rev-R bench prototype: winch, gear train, yellow tether, controller box, and black sensor docked under the guide — port isometric on a dark background" width="1800" height="690" style="width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1800/690;height:auto;object-fit:contain;display:block;background:#000" fetchpriority="high">
 </div>
 <div style="background:linear-gradient(to bottom,#0a0a0a,#000);border-bottom:1px solid var(--border)">
   <div class="proj-hero-title" style="position:static;background:none;max-width:960px;margin:0 auto;padding:28px clamp(20px,4.6vw,44px) 30px">
     <div class="proj-hero-label">04 · MEMS 4110 Design Project · Fall 2026</div>
     <h1 class="proj-hero-name">Towed-Sensor Winch &amp; Light Sensor</h1>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
-      <div class="status-pill"><div class="status-dot"></div>Initial prototype built · Final prototype in progress</div>
-      <p class="media-notice">Latest CAD · module rev O with sensor rev E2 · not built yet</p>
+      <div class="status-pill ok"><div class="status-dot"></div>Final prototype tested · all 3 goals met (Dec 2026)</div>
+      <p class="media-notice">CAD render · final prototype as built (rev R) · Dec 2026</p>
     </div>
   </div>
 </div>
@@ -134,29 +151,54 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
   <div class="proj-section fade">
     <div class="metrics-row">
-      <div class="big-metric"><div class="big-metric-num ok">1.007 kg</div><div class="big-metric-label">Sensor mass, measured — goal 1 kg</div></div>
-      <div class="big-metric"><div class="big-metric-num">7 → 2</div><div class="big-metric-label">Printed sensor parts after the redesign</div></div>
-      <div class="big-metric"><div class="big-metric-num">10 → 5</div><div class="big-metric-label">Screws to open and close the sensor</div></div>
-      <div class="big-metric"><div class="big-metric-num">3</div><div class="big-metric-label">Light modes — off, solid, flashing</div></div>
+      <div class="big-metric"><div class="big-metric-num ok">1.025 kg</div><div class="big-metric-label">Sensor mass, measured — target ~1 kg</div></div>
+      <div class="big-metric"><div class="big-metric-num ok">5 of 5</div><div class="big-metric-label">Counted out-and-back trials to 108 in</div></div>
+      <div class="big-metric"><div class="big-metric-num ok">0 turns</div><div class="big-metric-label">In 30 s of fan air, sensor attached</div></div>
+      <div class="big-metric"><div class="big-metric-num ok">5 of 5</div><div class="big-metric-label">Light modes on command over the cable</div></div>
     </div>
     <div class="tags-row">
       <span class="tag">SolidWorks</span><span class="tag">Mechanism Design</span><span class="tag">Design for Assembly</span>
       <span class="tag">Design for 3D Printing</span><span class="tag">Gear Train</span><span class="tag">Arduino</span>
       <span class="tag">Stability Analysis</span><span class="tag">Mass &amp; Trim</span><span class="tag">Bench Testing</span>
     </div>
-    <div class="prop-notice">
-      <div class="prop-notice-icon">⏳</div>
-      <div class="prop-notice-text"><strong>Built and bench-run — not yet trialed against its goals.</strong> The winch has let the sensor out and reeled it back in from a table, and the lights have run through all three modes in a demo mode. The full goal trials — 9 ft runs, a fan test, lights changing on command over the cable — are the final prototype's job. Every number below is labelled as measured, shown on video, or estimated.</div>
+  </div>
+
+  <div class="proj-section fade">
+    <div class="proj-section-label">Results — Final Prototype · 2026-12-03</div>
+    <p class="proj-p">Filmed goal trials on the finished bench build. Every result below is labelled measured.</p>
+    <table class="phase-table">
+      <thead><tr><th>Goal</th><th>Target</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><b>G1 · Out and back</b></td><td>Let the sensor out 9 ft (108 in) on its cable, then reel it all the way back into its seat, in at least 4 of 5 tries</td><td><span class="st done">Measured</span><br><b>5 of 5</b> counted trials. Length set by a tape flag at 108 in.</td></tr>
+        <tr><td><b>G2 · Fan stability</b></td><td>Deployed sensor stays attached and undamaged and makes 0 full turns for 30 s hanging on its tow in front of a fan</td><td><span class="st done">Measured</span><br><b>0 full turns</b> in the timed 30 s. Heading held within about ±35° of the airflow. Overhead video checked frame by frame at 2 fps.</td></tr>
+        <tr><td><b>G3 · Lights on command</b></td><td>Command the sensor lights to OFF, SOLID and FLASHING going out, at full length and coming back, in 5 of 5 trials</td><td><span class="st done">Measured</span><br><b>5 of 5</b>. All three modes in all three phases; SOLID blocks and 0.4 s on / 0.4 s off FLASHING confirmed on the footage.</td></tr>
+      </tbody>
+    </table>
+    <figure class="media-loop" style="max-width:420px;margin:16px 0 20px">
+      <video autoplay muted loop playsinline poster="images/winch-trial-poster.jpg" aria-label="Muted loop of a counted out-and-back trial">
+        <source src="media/winch-trial-loop.mp4" type="video/mp4">
+      </video>
+      <figcaption class="media-cap"><b>G1 + G3 trial</b> — sensor out to the 108 in flag and back. 2× speed. Photo of the run, not a CAD render.</figcaption>
+    </figure>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="images/m3-final-bench.jpg" alt="Photo of the finished final-prototype winch on a wooden bench: white drum frames, black gears, yellow tether, controller box, and black sensor docked" loading="lazy">
+        <figcaption class="shot-cap"><b>Photo — finished build on the bench</b> (2026-12-03).</figcaption>
+      </figure>
+      <figure class="shot cad">
+        <img src="images/m3-final-cad-starboard.jpg" alt="CAD render of the same final prototype from the starboard side, power-switch end visible" loading="lazy">
+        <figcaption class="shot-cap"><b>CAD render</b> — starboard angle of the as-built rev-R model.</figcaption>
+      </figure>
     </div>
   </div>
 
   <div class="proj-section fade">
     <div class="proj-section-label">The Problem</div>
     <div class="mission-box">
-      <div class="mission-box-label">The mission</div>
-      <p class="proj-p" style="margin-bottom:0">The 2026–27 AIAA Design/Build/Fly Mission 3 asks a radio-controlled airplane to carry a sensor <strong>inside</strong> the aircraft, let it out on a cable to <strong>at least 1.5× the wingspan</strong>, switch its three lights between <strong>off, solid and flashing on command</strong> from the airplane, then reel it back in and hold it locked for landing.</p>
+      <div class="mission-box-label">The design problem</div>
+      <p class="proj-p" style="margin-bottom:0">Build a <strong>motor-driven winch</strong> that can let a ~1 kg light sensor out on a cable to a measured length, switch the sensor lights between <strong>off, solid and flashing on command</strong> over that cable, then reel the sensor all the way back into a locked seat — and keep it steady while hanging in moving air.</p>
     </div>
-    <p class="proj-p">For our MEMS 4110 design project, my team built that system as a <strong>bench prototype</strong>: a motor-driven winch on a test stand, its controller, and the sensor it carries. It does not fly. The point is to prove the mechanism, the cable path and the electronics on a bench, where a failure costs a reprint instead of an airplane.</p>
+    <p class="proj-p">This MEMS 4110 design project is a <strong>bench prototype</strong>: a winch on a test stand, its controller, and the sensor it carries. It does not fly. The point is to prove the mechanism, the cable path and the electronics on a bench, where a failure costs a reprint instead of a crash.</p>
   </div>
 
   <div class="proj-section fade">
@@ -167,32 +209,61 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <li><strong>Getting it made:</strong> print planning on the makerspace's 3D printers, a step-by-step build guide, and the test plan the team builds and films against.</li>
       <li>Teammates did much of the soldering and wiring, and the build itself was a team effort.</li>
     </ul>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="images/m3-final-luis-bench.jpg" alt="Luis at the makerspace bench with SolidWorks CAD of the winch open on a ThinkPad beside the physical clamped prototype" loading="lazy">
+        <figcaption class="shot-cap"><b>Bench build — CAD beside hardware</b> (photo). SolidWorks on the ThinkPad, the physical winch on the clamp, hands on the assembly.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/m3-final-luis-sensor.jpg" alt="Luis holding the black towed sensor over the winch bench setup, inspecting fit" loading="lazy">
+        <figcaption class="shot-cap"><b>Inspecting the towed sensor</b> (photo). Checking the printed body against the winch on the bench.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-section section-breakout fade">
+    <div class="proj-section-label">How It Goes Together</div>
+    <p class="proj-p">Labelled exploded-view CAD loops — shown wide so the parts key stays readable. Not photos of the bench.</p>
+    <div class="explode-showcase">
+      <figure class="explode-card">
+        <video autoplay muted loop playsinline poster="images/winch-explode-winch-poster.jpg" width="1920" height="1080" style="height:auto" aria-label="Muted exploded-view loop of the winch assembly">
+          <source src="media/winch-explode-winch.mp4" type="video/mp4">
+        </video>
+        <figcaption class="media-cap"><b>Winch explode</b> — CAD render with numbered parts key.</figcaption>
+      </figure>
+      <figure class="explode-card">
+        <video autoplay muted loop playsinline poster="images/winch-explode-sensor-poster.jpg" width="1920" height="1080" style="height:auto" aria-label="Muted exploded-view loop of the sensor assembly">
+          <source src="media/winch-explode-sensor.mp4" type="video/mp4">
+        </video>
+        <figcaption class="media-cap"><b>Sensor explode</b> — CAD render with numbered parts key.</figcaption>
+      </figure>
+    </div>
   </div>
 
   <div class="proj-section fade">
     <div class="proj-section-label">The Winch</div>
     <div class="gallery">
       <figure class="shot">
-        <img src="images/m3-winch-bench.jpg" alt="The built winch on the bench: printed side frames, a white cable drum, the drive motor and a bench power supply" loading="lazy">
-        <figcaption class="shot-cap"><b>Built — on the bench supply.</b> Printed side frames on an 8 mm steel rod, the cable drum between them, and the drive motor below.</figcaption>
+        <img src="images/m3-final-geartrain.jpg" alt="Finished final-prototype winch on a wood bench: bare steel drum shaft, black three-gear train, yellow tether, R1 enclosure, and docked black sensor" loading="lazy">
+        <figcaption class="shot-cap"><b>Finished build — gear train</b> (photo). Bare steel shaft, printed 2:1 gear train, yellow tether, and sensor seated in the cradle. No tape on the drum.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/m3-drum.jpg" alt="Close-up of the cable drum wound with yellow tether and the black printed gear train beside it" loading="lazy">
-        <figcaption class="shot-cap"><b>Drum and gear train.</b> Motor pinion to a 48-tooth idler to a 48-tooth drum gear, with the tether wound on the drum.</figcaption>
+        <img src="images/m3-final-electronics.jpg" alt="Front view of the finished winch with the enclosure lid removed, showing Arduino Nano, motor driver and wiring next to the black gear train" loading="lazy">
+        <figcaption class="shot-cap"><b>Controls open</b> (photo). Enclosure lid off — Nano, motor driver and wiring beside the finished gear train.</figcaption>
       </figure>
-      <figure class="shot cad">
-        <img src="images/m3-winch-cad.jpg?v=2026-11-17" alt="SolidWorks isometric of the compact winch module from the drum end: tether wound on the drum, the gear train on the outer frame, the controller deck, and the orange sensor docked under the bellmouth" loading="lazy">
-        <figcaption class="shot-cap"><b>Latest CAD — the compact module (rev O).</b> The cable runs from the drum, over a pulley, and down through the bellmouth, which funnels the cable head back into its seat when it docks. Every wire is modelled at its real diameter. CAD only: not built yet.</figcaption>
+      <figure class="shot">
+        <img src="images/m3-final-motor-rear.jpg" alt="Rear view of the finished winch showing the 12 V gear motor, yellow drum, power switch and LiPo pack" loading="lazy">
+        <figcaption class="shot-cap"><b>Drive side</b> (photo). 12 V gearmotor, drum, power switch and 3S pack on the finished base.</figcaption>
       </figure>
       <figure class="shot glance">
         <div class="glance-title">How it works</div>
         <div class="glance-list">
-          <div><b>Out:</b> the motor pays cable off the drum and the sensor drops through the bellmouth.</div>
-          <div><b>In:</b> the drum reels it back; the cone on the cable head self-centres in the bellmouth's seat.</div>
+          <div><b>Out:</b> the motor pays cable off the drum and the sensor drops through the guide.</div>
+          <div><b>In:</b> the drum reels it back; the cable head self-centres in its seat.</div>
           <div><b>Lock:</b> a hobby servo swings a printed arm under the head to hold it stowed.</div>
-          <div><b>Control:</b> an Arduino Nano with a motor driver and an optical counter on the drum, commanded from a laptop.</div>
+          <div><b>Control:</b> laptop → Arduino Nano + motor driver; the cable carries light commands to a second Nano in the sensor.</div>
         </div>
-        <div class="glance-note">Status: the out-and-back demo ran the motor straight from the bench supply. The servo lock and the Nano controller are designed and are the next things fitted.</div>
+        <div class="glance-note">Status: final prototype built and goal-tested 2026-12-03. All three goals met.</div>
       </figure>
     </div>
   </div>
@@ -255,7 +326,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <div class="spec-card-item">1 kg target; 2–2.5 lb acceptable</div>
           <div class="spec-card-item">Weights split 75 / 25 front to back, by grams</div>
           <div class="spec-card-item">Weights sealed in the end pockets, away from the wiring</div>
-          <div class="spec-card-item"><strong style="color:var(--green);font-weight:500">1.007 kg</strong> on the scale <em>(measured)</em></div>
+          <div class="spec-card-item"><strong style="color:var(--green);font-weight:500">1.025 kg</strong> on the scale <em>(measured)</em></div>
         </div>
       </div>
       <div class="spec-card">
@@ -280,27 +351,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <div><b>The change:</b> 20 mm longer nose and 10 mm longer tail. The nose became a screw-on canister you fill on the scale. The tail became its own sealed compartment with a three-screw cover. Loose BBs, no bags.</div>
           <div><b>In CAD:</b> 832 g of capacity against a ~700 g need, zero interferences, still clears the winch's guides at ±12° of twist.</div>
         </div>
-        <div class="glance-note">Status: CAD and print files only. E2 is not printed or weighed yet; the 1.007 kg above was measured on an earlier printed version.</div>
+        <div class="glance-note">Status: E2 flew on the final prototype. Final sensor mass on the scale: <strong style="color:var(--text);font-weight:500">1.025 kg</strong> (measured).</div>
       </figure>
     </div>
     <p class="proj-p">One call worth showing: I first specified PETG because the LED boards run warm. When the printer with the shortest queue only had PLA loaded, I checked instead of waiting — a star board settles around 50–60 °C, close to where PLA softens, but the ledge it sits on carries no load and the walls see about 0.03 MPa. <strong>PLA was fine</strong>, and it printed that day.</p>
-    <div class="gallery">
+    <div class="gallery cols3">
       <figure class="shot">
-        <img src="images/m3-lights.jpg" alt="The printed sensor on a concrete floor with its three red lights on, the yellow tether rising from the cable head on top" loading="lazy">
-        <figcaption class="shot-cap"><b>Built — lights on.</b> The printed tub with its three lights running.</figcaption>
+        <img src="images/m3-final-sensor-scale.jpg" alt="Final black torpedo sensor standing on a Taylor kitchen scale that reads 1.025 kilograms" loading="lazy">
+        <figcaption class="shot-cap"><b>1.025 kg, measured</b> (photo). Final sensor on the scale.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/m3-scale.jpg" alt="The printed sensor sitting on a kitchen scale that reads 1.007 kilograms" loading="lazy">
-        <figcaption class="shot-cap"><b>1.007 kg, measured</b> — against a 1 kg goal.</figcaption>
+        <img src="images/m3-final-sensor-profile.jpg" alt="Clean side-profile photo of the final black torpedo sensor on a wooden workbench" loading="lazy">
+        <figcaption class="shot-cap"><b>Final sensor — side profile</b> (photo). Nose, light windows and fin.</figcaption>
       </figure>
       <figure class="shot">
         <img src="images/m3-wiring.jpg" alt="Hands laying the wired electronics into the open side of the black sensor tub on a workbench" loading="lazy">
-        <figcaption class="shot-cap"><b>Harness in from the side</b> — the lid off, the bay open.</figcaption>
+        <figcaption class="shot-cap"><b>Harness in from the side</b> — the lid off, the bay open (assembly sequence).</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/m3-hanging.jpg" alt="The sensor hanging from its yellow tether under a bench, its red lights glowing on the floor" loading="lazy">
-        <figcaption class="shot-cap"><b>Hanging on the tether</b> — still air; the fan test is next.</figcaption>
+        <img src="images/m3-final-sensor-open.jpg" alt="Open two-piece black sensor clamshell on the bench showing Arduino Nano, LED drivers and wiring harness, with the winch behind" loading="lazy">
+        <figcaption class="shot-cap"><b>Clamshell open</b> (photo). Nano, LED drivers and harness laid into the tub — the assembly sequence the redesign was built for.</figcaption>
       </figure>
+      <figure class="shot">
+        <img src="images/m3-final-sensor-leds.jpg" alt="Overhead photo of the final black sensor on the bench with all three red LEDs lit" loading="lazy">
+        <figcaption class="shot-cap"><b>Lights on</b> (photo). All three 1 W LEDs lit on the finished body.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="proj-section fade">
+    <div class="proj-section-label">Iteration — Fall, Then D6 → D7</div>
+    <div class="problem-box">
+      <div class="problem-box-label">2026-12-02</div>
+      <p class="proj-p" style="margin-bottom:0">After a fall, the aft light stuck on. Tracing it showed the sensor Nano's <strong>D6</strong> output no longer pulling that LED driver low.</p>
+    </div>
+    <div class="solution-box">
+      <div class="solution-box-label">Fix</div>
+      <p class="proj-p" style="margin-bottom:0">Moved that driver to <strong>D7</strong>. The 2026-12-03 goal trials then ran with all three light modes in every phase.</p>
     </div>
   </div>
 
@@ -309,11 +396,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <p class="proj-p">Both schematics come from the build guide I wrote for the team: every wire is numbered and has a cut length, so anyone on the team can build it the same way. The guide's two hard rules are visible in the winch diagram. Battery voltage never goes into a breadboard hole: it lands on screw terminals and soldered joints, and the header legs under them are clipped. And there is exactly one ground link between the motor driver and the Nano.</p>
     <figure class="shot" style="margin-bottom:12px">
       <img src="images/m3-wiring-winch.png" alt="Pin-level schematic of the winch controller: 3S battery through an XT30 socket and a 5 A fuse to the MPM3610 5 V regulator and the DRV8871 motor driver; the Arduino Nano driving the driver, the SG90 lock servo, the QTR-1A drum counter and the light plug through a 330 ohm resistor; every wire numbered with its length" width="1600" height="1210" loading="lazy" style="height:auto;aspect-ratio:1600/1210;object-fit:contain;background:#1b1d22">
-      <figcaption class="shot-cap"><b>Winch controller, pin by pin.</b> A 3S pack through a 5 A fuse feeds the motor driver and a 5 V regulator. The Nano runs the motor, the servo lock and the optical drum counter, and sends the light command down the plug. Dashed: the slip-ring run through the drum, which comes later. This is the plan for the compact module; its firmware is written and compiles but hasn't run on it yet.</figcaption>
+      <figcaption class="shot-cap"><b>Winch controller, pin by pin.</b> A 3S pack through a 5 A fuse feeds the motor driver and a 5 V regulator. The Nano runs the motor, the servo lock and the optical drum counter, and sends the light command down the plug.</figcaption>
     </figure>
     <figure class="shot" style="margin-bottom:12px">
       <img src="images/m3-wiring-sensor.png" alt="Schematic of the sensor lights: the winch Nano's D10 through 330 ohms and the light plug to the sensor Nano's D2 through 1 kilohm; the sensor's own 3S 450 mAh pack through a 5 A fuse to the Nano and three PT4115 LED drivers, each running a 1 W star light (forward, centre, aft)" width="1600" height="755" loading="lazy" style="height:auto;aspect-ratio:1600/755;object-fit:contain;background:#1b1d22">
-      <figcaption class="shot-cap"><b>Sensor lights.</b> The sensor carries its own 3S pack and a Nano that drives three 1 W lights through PT4115 drivers. The winch sends off / solid / flashing as a signal down the cable. The lights already run in demo mode; switching them on command is the next test.</figcaption>
+      <figcaption class="shot-cap"><b>Sensor lights.</b> The sensor carries its own 3S pack and a Nano that drives three 1 W lights through PT4115 drivers. The winch sends off / solid / flashing down the cable. After the D6→D7 fix, all three modes ran on command in the 12-03 trials.</figcaption>
     </figure>
     <div class="gallery">
       <figure class="shot cad">
@@ -333,22 +420,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Results So Far</div>
-    <p class="proj-p">The goals were written so a video can prove them. Where a result is partial, it says so.</p>
-    <table class="phase-table">
-      <thead><tr><th>Goal</th><th>Target</th><th>Where it stands</th></tr></thead>
-      <tbody>
-        <tr><td><b>Sensor mass</b></td><td>1 kg (2–2.5 lb acceptable)</td><td><span class="st done">Measured</span><br>1.007 kg</td></tr>
-        <tr><td><b>Out and back</b></td><td>9 ft (108 ± 1 in) out, then back in to fully stowed</td><td><span class="st part">Shown, short</span><br>Out and back from a table, motor on the bench supply. Full 9 ft runs are next.</td></tr>
-        <tr><td><b>Stability in moving air</b></td><td>0 full spins in 30 s of blower air, nose into the wind</td><td><span class="st next">Next</span><br>Hung in still air only. The fan test is planned.</td></tr>
-        <tr><td><b>Lights</b></td><td>Off, solid and flashing on command over the cable</td><td><span class="st part">Shown, demo mode</span><br>All three modes ran on their own. The on-command test is next.</td></tr>
-      </tbody>
-    </table>
-    <p class="proj-p"><strong>Next:</strong> build the final prototype — the compact module now complete in CAD (rev O, top of this page), with sensor rev E2 and the light command sent down the cable — then the full goal trials, filmed.</p>
+    <div class="proj-section-label">Drawings</div>
+    <p class="proj-p">SolidWorks drawing previews for the final assembly and sensor E2 (rev R). Click a sheet for the larger image.</p>
+    <div class="draw-strip">
+      <a href="images/m3-dwg-assy-s1.jpg"><img src="images/m3-dwg-assy-s1.jpg" alt="Final prototype assembly drawing sheet 1" loading="lazy"><span>Assembly · sheet 1</span></a>
+      <a href="images/m3-dwg-assy-s2.jpg"><img src="images/m3-dwg-assy-s2.jpg" alt="Final prototype assembly drawing sheet 2" loading="lazy"><span>Assembly · sheet 2</span></a>
+      <a href="images/m3-dwg-sensor-s1.jpg"><img src="images/m3-dwg-sensor-s1.jpg" alt="Sensor E2 assembly drawing sheet 1" loading="lazy"><span>Sensor E2 · sheet 1</span></a>
+      <a href="images/m3-dwg-sensor-s2.jpg"><img src="images/m3-dwg-sensor-s2.jpg" alt="Sensor E2 assembly drawing sheet 2" loading="lazy"><span>Sensor E2 · sheet 2</span></a>
+    </div>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">What I've Learned So Far</div>
+    <div class="proj-section-label">Status Summary</div>
+    <p class="proj-p">Built → tested → goals met. The goals were written so a video can prove them.</p>
+    <table class="phase-table">
+      <thead><tr><th>Item</th><th>Target</th><th>Where it stands</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sensor mass</b></td><td>~1 kg (2–2.5 lb acceptable)</td><td><span class="st done">Measured</span><br>1.025 kg on the scale (photo).</td></tr>
+        <tr><td><b>G1 · Out and back</b></td><td>9 ft (108 in) out, then back in to fully stowed, ≥4 of 5</td><td><span class="st done">Measured</span><br>5 of 5 counted trials.</td></tr>
+        <tr><td><b>G2 · Fan stability</b></td><td>0 full turns in 30 s of fan air, attached and undamaged</td><td><span class="st done">Measured</span><br>0 full turns; heading ~±35° of airflow.</td></tr>
+        <tr><td><b>G3 · Lights</b></td><td>Off, solid and flashing on command over the cable, 5 of 5</td><td><span class="st done">Measured</span><br>5 of 5 after the D6→D7 fix.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="proj-section fade">
+    <div class="proj-section-label">What I've Learned</div>
     <div class="lesson-card">
       <div class="lesson-title">Design for how it actually gets built</div>
       <div class="lesson-body">The first sensor was correct in CAD and impossible on the bench, because it assumed an assembly order nobody followed. The redesign started from the real sequence — harness built first, then laid in — and the part count, screw count and fit tolerance all fell out of that one question.</div>
