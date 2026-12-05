@@ -36,8 +36,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .status-pill.ok .status-dot{background:var(--green);box-shadow:none}
 .media-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .media-loop{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.media-loop video{width:100%;height:auto;display:block;aspect-ratio:3/4;object-fit:cover;background:#000}
-.media-loop.wide video{aspect-ratio:16/9;object-fit:contain;background:#0a0a0a}
+.media-loop video{width:100%;height:auto;display:block;object-fit:contain;background:#000}
+.media-loop.wide video{object-fit:contain;background:#0a0a0a}
 .section-breakout{width:min(1120px,calc(100vw - 64px));margin-left:calc(50% - min(560px,50vw - 32px));margin-bottom:56px}
 .explode-showcase{display:flex;flex-direction:column;gap:28px;margin-top:8px}
 .explode-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
@@ -174,7 +174,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <tr><td><b>G3 · Lights on command</b></td><td>Command the sensor lights to OFF, SOLID and FLASHING going out, at full length and coming back, in 5 of 5 trials</td><td><span class="st done">Measured</span><br><b>5 of 5</b>. All three modes in all three phases; SOLID blocks and 0.4 s on / 0.4 s off FLASHING confirmed on the footage.</td></tr>
       </tbody>
     </table>
-    <figure class="media-loop" style="max-width:420px;margin:16px 0 20px">
+    <figure class="media-loop" style="max-width:340px;margin:16px 0 20px">
       <video autoplay muted loop playsinline poster="images/winch-trial-poster.jpg" aria-label="Muted loop of a counted out-and-back trial">
         <source src="media/winch-trial-loop.mp4" type="video/mp4">
       </video>
