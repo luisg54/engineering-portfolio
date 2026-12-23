@@ -34,6 +34,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .status-pill.ok{background:var(--green2);border-color:rgba(48,209,88,.25);color:var(--green)}
 .status-dot{width:5px;height:5px;background:var(--amber);border-radius:50%;box-shadow:none}
 .status-pill.ok .status-dot{background:var(--green);box-shadow:none}
+.vid-wrap{position:relative}
+.vid-toggle{position:absolute;right:12px;bottom:12px;z-index:4;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#fff;cursor:pointer;transition:background .2s}
+.vid-toggle:hover{background:rgba(0,0,0,.85)}
+.vid-toggle:focus-visible{border-radius:50%}
+.vid-toggle svg{width:16px;height:16px;fill:currentColor}
+.vid-toggle .i-play,.vid-toggle.is-paused .i-pause{display:none}
+.vid-toggle.is-paused .i-play{display:block}
 .media-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
 .media-loop{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
 .media-loop video{width:100%;height:auto;display:block;object-fit:contain;background:#000}
@@ -110,7 +117,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .lesson-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;margin-bottom:12px}
 .lesson-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
 .lesson-body{font-size:13px;color:var(--text2);line-height:1.65;font-weight:400}
-.proj-nav-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+.proj-nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+@media(max-width:560px){.proj-nav-row{flex-wrap:wrap;gap:20px 16px}.proj-nav-row a:nth-child(2){order:3;flex-basis:100%;justify-content:center;text-align:center}.proj-nav-row a:nth-child(3){margin-left:auto}}
 .proj-nav-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s}
 .proj-nav-link:hover{color:var(--accent)}
 footer{padding:28px 44px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
@@ -128,7 +136,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </head>
 <body>
 <nav>
-  <a href="index.html" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
+  <a href="index.html#projects" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
   <a href="index.html" class="nav-logo">Luis Garcia</a>
   <a href="index.html#contact" class="nav-cta">Contact</a>
 </nav>
@@ -138,7 +146,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </div>
 <div style="background:linear-gradient(to bottom,#0a0a0a,#000);border-bottom:1px solid var(--border)">
   <div class="proj-hero-title" style="position:static;background:none;max-width:960px;margin:0 auto;padding:28px clamp(20px,4.6vw,44px) 30px">
-    <div class="proj-hero-label">04 · MEMS 4110 Design Project · Fall 2026</div>
+    <div class="proj-hero-label">03 · MEMS 4110 Design Project · Fall 2026</div>
     <h1 class="proj-hero-name">Towed-Sensor Winch &amp; Light Sensor</h1>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <div class="status-pill ok"><div class="status-dot"></div>Final prototype tested · all 3 goals met (Dec 2026)</div>
@@ -154,7 +162,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="big-metric"><div class="big-metric-num ok">1.025 kg</div><div class="big-metric-label">Sensor mass, measured — target ~1 kg</div></div>
       <div class="big-metric"><div class="big-metric-num ok">5 of 5</div><div class="big-metric-label">Counted out-and-back trials to 108 in</div></div>
       <div class="big-metric"><div class="big-metric-num ok">0 turns</div><div class="big-metric-label">In 30 s of fan air, sensor attached</div></div>
-      <div class="big-metric"><div class="big-metric-num ok">5 of 5</div><div class="big-metric-label">Light modes on command over the cable</div></div>
+      <div class="big-metric"><div class="big-metric-num ok">5 of 5</div><div class="big-metric-label">Light trials — off, solid and flashing on command</div></div>
     </div>
     <div class="tags-row">
       <span class="tag">SolidWorks</span><span class="tag">Mechanism Design</span><span class="tag">Design for Assembly</span>
@@ -164,8 +172,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Results — Final Prototype · 2026-12-03</div>
-    <p class="proj-p">Filmed goal trials on the finished bench build. Every result below is labelled measured.</p>
+    <h2 class="proj-section-label">Results — Final Prototype · 2026-12-03</h2>
+    <p class="proj-p">Filmed goal trials on the finished bench build. The goals were written so a video can prove them, and every result below is measured.</p>
     <table class="phase-table">
       <thead><tr><th>Goal</th><th>Target</th><th>Result</th></tr></thead>
       <tbody>
@@ -175,10 +183,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </tbody>
     </table>
     <figure class="media-loop" style="max-width:340px;margin:16px 0 20px">
-      <video autoplay muted loop playsinline poster="images/winch-trial-poster.jpg" aria-label="Muted loop of a counted out-and-back trial">
+      <div class="vid-wrap"><video autoplay muted loop playsinline poster="images/winch-trial-poster.jpg" aria-label="Muted loop of a counted out-and-back trial">
         <source src="media/winch-trial-loop.mp4" type="video/mp4">
-      </video>
-      <figcaption class="media-cap"><b>G1 + G3 trial</b> — sensor out to the 108 in flag, then reeled all the way back into its seat. 2× speed. Photo of the run, not a CAD render.</figcaption>
+      </video><button type="button" class="vid-toggle" data-video="winch trial" aria-label="Pause video: winch trial"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button></div>
+      <figcaption class="media-cap"><b>G1 + G3 trial</b> — sensor out to the 108 in flag, then reeled all the way back into its seat. 2× speed. Video of the run, not a CAD render.</figcaption>
     </figure>
     <div class="gallery">
       <figure class="shot">
@@ -193,7 +201,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">The Problem</div>
+    <h2 class="proj-section-label">The Problem</h2>
     <div class="mission-box">
       <div class="mission-box-label">The design problem</div>
       <p class="proj-p" style="margin-bottom:0">Build a <strong>motor-driven winch</strong> that can let a ~1 kg light sensor out on a cable to a measured length, switch the sensor lights between <strong>off, solid and flashing on command</strong> over that cable, then reel the sensor all the way back into a locked seat — and keep it steady while hanging in moving air.</p>
@@ -202,7 +210,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">What I Owned</div>
+    <h2 class="proj-section-label">What I Owned</h2>
     <ul class="proj-buls">
       <li><strong>The mechanical design</strong> of the winch, the sensor and the bench stand in SolidWorks: drum and gear train, the bellmouth that guides the cable head home, the servo-arm lock, and the sensor body.</li>
       <li><strong>The design calls behind them</strong> — layout, materials, mass and trim, fin sizing, winch clearance — each checked with a hand calculation or a CAD check before anything was printed.</li>
@@ -222,26 +230,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section section-breakout fade">
-    <div class="proj-section-label">How It Goes Together</div>
+    <h2 class="proj-section-label">How It Goes Together</h2>
     <p class="proj-p">Labelled exploded-view CAD loops — shown wide so the parts key stays readable. Not photos of the bench.</p>
     <div class="explode-showcase">
       <figure class="explode-card">
-        <video autoplay muted loop playsinline poster="images/winch-explode-winch-poster.jpg" width="1920" height="1080" style="height:auto" aria-label="Muted exploded-view loop of the winch assembly">
+        <div class="vid-wrap"><video autoplay muted loop playsinline poster="images/winch-explode-winch-poster.jpg" width="1920" height="1080" style="height:auto" aria-label="Muted exploded-view loop of the winch assembly">
           <source src="media/winch-explode-winch.mp4" type="video/mp4">
-        </video>
+        </video><button type="button" class="vid-toggle" data-video="winch exploded view" aria-label="Pause video: winch exploded view"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button></div>
         <figcaption class="media-cap"><b>Winch explode</b> — CAD render with numbered parts key.</figcaption>
       </figure>
       <figure class="explode-card">
-        <video autoplay muted loop playsinline poster="images/winch-explode-sensor-poster.jpg" width="1920" height="1080" style="height:auto" aria-label="Muted exploded-view loop of the sensor assembly">
+        <div class="vid-wrap"><video autoplay muted loop playsinline poster="images/winch-explode-sensor-poster.jpg" width="1920" height="1080" style="height:auto" aria-label="Muted exploded-view loop of the sensor assembly">
           <source src="media/winch-explode-sensor.mp4" type="video/mp4">
-        </video>
+        </video><button type="button" class="vid-toggle" data-video="sensor exploded view" aria-label="Pause video: sensor exploded view"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button></div>
         <figcaption class="media-cap"><b>Sensor explode</b> — CAD render with numbered parts key.</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">The Winch</div>
+    <h2 class="proj-section-label">The Winch</h2>
     <div class="gallery">
       <figure class="shot">
         <img src="images/m3-final-geartrain.jpg" alt="Finished final-prototype winch on a wood bench: bare steel drum shaft, black three-gear train, yellow tether, R1 enclosure, and docked black sensor" loading="lazy">
@@ -269,7 +277,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Build Day One Failed — and Made It Simpler</div>
+    <h2 class="proj-section-label">Build Day One Failed — and Made It Simpler</h2>
     <div class="problem-box">
       <div class="problem-box-label">First build session</div>
       <p class="proj-p" style="margin-bottom:0">The drum wouldn't turn: nothing coupled the 48-tooth gear to its shaft, and the studio couldn't cut or grind the stainless rod to add flats. Nobody could wind the lock's small spring by hand, and the tiny drilled holes in the prints were hard to make. The design assumed a machine shop the team didn't have.</p>
@@ -291,7 +299,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">The Sensor — Redesigned for Assembly</div>
+    <h2 class="proj-section-label">The Sensor — Redesigned for Assembly</h2>
     <div class="problem-box">
       <div class="problem-box-label">Version 1 couldn't be assembled the way we built it</div>
       <p class="proj-p" style="margin-bottom:0">The first sensor body was laid out weight-first: steel shot filled the nose and tail, and the electronics got what was left — narrow channels, side bays and passages sized for a single wire. It assumed each board would be placed first and wired in place. The team built the wiring harness on the bench instead, and the finished harness — solder joints, heat-shrink and all — <strong>could not be fed into the pockets</strong>.</p>
@@ -308,16 +316,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
     <div class="solution-box">
       <div class="solution-box-label">One load-carrying tub, one flat lid</div>
-      <p class="proj-p" style="margin-bottom:0">I redrew the sensor as a single tub that carries everything structural — the cable cup and tie-off, three light windows and two weight pockets — and a flat side lid that only covers. <strong>Five screws off and the whole ~300 cm³ bay is open</strong>, even with the sensor hanging on its cable. The harness lays in from the side; nothing is threaded through a hole, and nothing has a fixed pocket, so a board a few millimetres off still fits.</p>
+      <p class="proj-p" style="margin-bottom:0">I redrew the sensor as a single tub that carries everything structural — the cable cup and tie-off, three light windows and two weight pockets — and a flat side lid that only covers. On the first redesign, rev C, <strong>five screws off opened the whole ~300 cm³ bay</strong>, even with the sensor hanging on its cable. The harness lays in from the side; nothing is threaded through a hole, and nothing has a fixed pocket, so a board a few millimetres off still fits.</p>
     </div>
     <div class="spec-grid">
       <div class="spec-card">
         <div class="spec-card-title">Stability</div>
         <div class="spec-card-items">
           <div class="spec-card-item">Hangs from one point, so gravity holds pitch and roll</div>
-          <div class="spec-card-item">Only yaw is free — one swept fin behind the cable handles it</div>
-          <div class="spec-card-item">Fin sized with a Barrowman-style estimate: centre of pressure 12–33 mm behind the cable <em>(estimate)</em></div>
-          <div class="spec-card-item">A deeper boattail looked better and failed the cautious case, so the belly stays shallow</div>
+          <div class="spec-card-item">Only yaw is free — three fins around the tail handle it</div>
+          <div class="spec-card-item">Fins sized with a Barrowman-style estimate: on E2, centre of pressure about 21–42 mm behind the cable <em>(estimate)</em></div>
+          <div class="spec-card-item">On rev C, a deeper boattail looked better but failed the cautious case, so the belly stayed shallow</div>
         </div>
       </div>
       <div class="spec-card">
@@ -332,8 +340,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="spec-card">
         <div class="spec-card-title">Manufacturing</div>
         <div class="spec-card-items">
-          <div class="spec-card-item">2 printed parts in one ~5 h print job</div>
-          <div class="spec-card-item">No supports: light side on the bed, 45° bevels on the bed edge</div>
+          <div class="spec-card-item">Rev C: 2 parts in one ~5 h print job</div>
+          <div class="spec-card-item">Rev E2, as tested: 6 printed parts and 14 M3 screws, after adding the ballast compartments</div>
+          <div class="spec-card-item">Rev C was designed to print without supports, light side down; E2 prints standing up</div>
           <div class="spec-card-item">Holes and nut slots printed to size — nothing to drill or tap</div>
           <div class="spec-card-item">Winch clearance checked in CAD at every twist from −12° to +12°</div>
         </div>
@@ -351,7 +360,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <div><b>The change:</b> 20 mm longer nose and 10 mm longer tail. The nose became a screw-on canister you fill on the scale. The tail became its own sealed compartment with a three-screw cover. Loose BBs, no bags.</div>
           <div><b>In CAD:</b> 832 g of capacity against a ~700 g need, zero interferences, still clears the winch's guides at ±12° of twist.</div>
         </div>
-        <div class="glance-note">Status: E2 flew on the final prototype. Final sensor mass on the scale: <strong style="color:var(--text);font-weight:500">1.025 kg</strong> (measured).</div>
+        <div class="glance-note">Status: E2 was tested on the final prototype. Final sensor mass on the scale: <strong style="color:var(--text);font-weight:500">1.025 kg</strong> (measured).</div>
       </figure>
     </div>
     <p class="proj-p">One call worth showing: I first specified PETG because the LED boards run warm. When the printer with the shortest queue only had PLA loaded, I checked instead of waiting — a star board settles around 50–60 °C, close to where PLA softens, but the ledge it sits on carries no load and the walls see about 0.03 MPa. <strong>PLA was fine</strong>, and it printed that day.</p>
@@ -380,7 +389,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Iteration — Fall, Then D6 → D7</div>
+    <h2 class="proj-section-label">Iteration — Fall, Then D6 → D7</h2>
     <div class="problem-box">
       <div class="problem-box-label">2026-12-02</div>
       <p class="proj-p" style="margin-bottom:0">After a fall, the aft light stuck on. Tracing it showed the sensor Nano's <strong>D6</strong> output no longer pulling that LED driver low.</p>
@@ -392,7 +401,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Wiring</div>
+    <h2 class="proj-section-label">Wiring</h2>
     <p class="proj-p">Both schematics come from the build guide I wrote for the team: every wire is numbered and has a cut length, so anyone on the team can build it the same way. The guide's two hard rules are visible in the winch diagram. Battery voltage never goes into a breadboard hole: it lands on screw terminals and soldered joints, and the header legs under them are clipped. And there is exactly one ground link between the motor driver and the Nano.</p>
     <figure class="shot" style="margin-bottom:12px">
       <img src="images/m3-wiring-winch.png" alt="Pin-level schematic of the winch controller: 3S battery through an XT30 socket and a 5 A fuse to the MPM3610 5 V regulator and the DRV8871 motor driver; the Arduino Nano driving the driver, the SG90 lock servo, the QTR-1A drum counter and the light plug through a 330 ohm resistor; every wire numbered with its length" width="1600" height="1210" loading="lazy" style="height:auto;aspect-ratio:1600/1210;object-fit:contain;background:#1b1d22">
@@ -420,7 +429,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Drawings</div>
+    <h2 class="proj-section-label">Drawings</h2>
     <p class="proj-p">SolidWorks drawing previews for the final assembly and sensor E2 (rev R). Click a sheet for the larger image.</p>
     <div class="draw-strip">
       <a href="images/m3-dwg-assy-s1.jpg"><img src="images/m3-dwg-assy-s1.jpg" alt="Final prototype assembly drawing sheet 1" loading="lazy"><span>Assembly · sheet 1</span></a>
@@ -431,21 +440,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Status Summary</div>
-    <p class="proj-p">Built → tested → goals met. The goals were written so a video can prove them.</p>
-    <table class="phase-table">
-      <thead><tr><th>Item</th><th>Target</th><th>Where it stands</th></tr></thead>
-      <tbody>
-        <tr><td><b>Sensor mass</b></td><td>~1 kg (2–2.5 lb acceptable)</td><td><span class="st done">Measured</span><br>1.025 kg on the scale (photo).</td></tr>
-        <tr><td><b>G1 · Out and back</b></td><td>9 ft (108 in) out, then back in to fully stowed, ≥4 of 5</td><td><span class="st done">Measured</span><br>5 of 5 counted trials.</td></tr>
-        <tr><td><b>G2 · Fan stability</b></td><td>0 full turns in 30 s of fan air, attached and undamaged</td><td><span class="st done">Measured</span><br>0 full turns; heading ~±35° of airflow.</td></tr>
-        <tr><td><b>G3 · Lights</b></td><td>Off, solid and flashing on command over the cable, 5 of 5</td><td><span class="st done">Measured</span><br>5 of 5 after the D6→D7 fix.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="proj-section fade">
-    <div class="proj-section-label">What I've Learned</div>
+    <h2 class="proj-section-label">What I've Learned</h2>
     <div class="lesson-card">
       <div class="lesson-title">Design for how it actually gets built</div>
       <div class="lesson-body">The first sensor was correct in CAD and impossible on the bench, because it assumed an assembly order nobody followed. The redesign started from the real sequence — harness built first, then laid in — and the part count, screw count and fit tolerance all fell out of that one question.</div>
@@ -465,9 +460,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-nav-row fade">
-    <a href="project-automation-cell.html" class="proj-nav-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>EOAT Automation Cell</a>
+    <a href="project-optimus.html" class="proj-nav-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Optimus Academy</a>
     <a href="index.html#projects" class="proj-nav-link">All projects</a>
-    <a href="project-dbf.html" class="proj-nav-link">Design-Build-Fly<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="project-bearing-feeder.html" class="proj-nav-link">Bearing Index Feeder<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
 
 </div>
@@ -476,7 +471,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <p>© 2026 Luis Garcia · Kansas City, MO</p>
   <p>ME · WashU McKelvey · HSF Scholar</p>
 </footer>
-<script>const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const s=Array.from(e.target.parentElement?.children||[]).filter(c=>c.classList.contains('fade'));const i=Math.min(s.indexOf(e.target),4);setTimeout(()=>e.target.classList.add('in'),i*80);obs.unobserve(e.target);}});},{threshold:0.05,rootMargin:'0px 0px -40px 0px'});
+<script>
+const calmMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.vid-toggle[data-video]').forEach(btn=>{
+  const v=btn.closest('.vid-wrap').querySelector('video');
+  const sync=()=>{
+    btn.classList.toggle('is-paused',v.paused);
+    btn.setAttribute('aria-label',(v.paused?'Play':'Pause')+' video: '+btn.dataset.video);
+  };
+  v.addEventListener('play',sync);
+  v.addEventListener('pause',sync);
+  btn.addEventListener('click',()=>{if(v.paused)v.play();else v.pause();});
+  if(calmMotion){v.removeAttribute('autoplay');v.pause();}
+  sync();
+});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const s=Array.from(e.target.parentElement?.children||[]).filter(c=>c.classList.contains('fade'));const i=Math.min(s.indexOf(e.target),4);setTimeout(()=>e.target.classList.add('in'),i*80);obs.unobserve(e.target);}});},{threshold:0.05,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.fade').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('in');}else{obs.observe(el);}});</script>
 </body>
 </html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bearing Index Feeder — Luis Garcia</title>
+<meta name="description" content="A bench machine designed to release one 608 bearing per command and check each drop with a sensor. Phase 1 parts are printed; testing comes next.">
+<link rel="canonical" href="https://luisg54.github.io/engineering-portfolio/project-bearing-feeder.html">
+<meta property="og:title" content="Bearing Index Feeder — Luis Garcia">
+<meta property="og:description" content="A bench machine designed to release one 608 bearing per command and check each drop with a sensor. Phase 1 parts are printed; testing comes next.">
+<meta property="og:image" content="https://luisg54.github.io/engineering-portfolio/images/feeder-cover.jpg">
+<meta property="og:url" content="https://luisg54.github.io/engineering-portfolio/project-bearing-feeder.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#000;--bg2:#0a0a0a;--bg3:#111;--bg4:#161616;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#f5f5f7;--text2:#a1a1a6;--text3:#8a8a90;--text4:#8a8a90;--accent:#2997ff;--accent2:rgba(41,151,255,0.1);--green:#30d158;--green2:rgba(48,209,88,0.1);--r:12px;}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Inter',BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 44px;height:52px;background:rgba(0,0,0,0.85);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:15px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
+.nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--text)}
+.nav-cta{font-size:13px;font-weight:500;color:#0a0a0a;background:var(--accent);padding:7px 16px;border-radius:980px;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+.proj-hero-title{position:absolute;bottom:0;left:0;right:0;padding:32px 60px;z-index:3;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,transparent 100%)}
+.proj-hero-label{font-size:12px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.proj-hero-name{font-size:clamp(22px,3vw,40px);font-weight:600;color:#fff;letter-spacing:-.03em;line-height:1.1}
+.media-notice{margin:0;font-size:12px;color:var(--text3);letter-spacing:.02em;line-height:1.45}
+.status-pill{display:inline-flex;align-items:center;gap:7px;background:var(--accent2);border:1px solid rgba(41,151,255,.3);border-radius:10px;padding:5px 14px;font-size:12px;font-weight:500;color:var(--accent);}
+.status-dot{width:5px;height:5px;background:var(--accent);border-radius:50%;box-shadow:none}
+.proj-content{max-width:960px;margin:0 auto;padding:64px 44px 96px}
+.proj-section{margin-bottom:56px}
+.proj-section-label{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.proj-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+.big-metric{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;min-width:0}
+.big-metric-num{font-size:26px;font-weight:600;color:var(--accent);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.big-metric-label{font-size:12px;color:var(--text3);margin-top:4px}
+.tags-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:32px}
+.tag{font-size:12px;color:var(--text2);background:var(--bg3);border:1px solid var(--border);padding:5px 12px;border-radius:8px}
+.proj-p{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:16px;font-weight:400}
+.proj-p strong{color:var(--text);font-weight:500}
+.proj-buls{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.proj-buls li{font-size:14px;color:var(--text2);line-height:1.7;padding-left:18px;position:relative;font-weight:400}
+.proj-buls li::before{content:'–';position:absolute;left:0;color:var(--text4)}
+.proj-buls li strong{color:var(--text);font-weight:500}
+.problem-box{background:var(--bg2);border:1px solid var(--border);border-left:3px solid #ff453a;border-radius:var(--r);padding:24px 28px;margin-bottom:16px}
+.problem-box-label{font-size:12px;font-weight:600;color:#ff453a;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.solution-box{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--r);padding:24px 28px;margin-bottom:16px}
+.solution-box-label{font-size:12px;font-weight:600;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.spec-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
+.spec-card-title{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.spec-card-items{display:flex;flex-direction:column;gap:6px}
+.spec-card-item{font-size:13px;color:var(--text2);font-weight:400}
+.prop-notice{display:flex;align-items:flex-start;gap:12px;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:16px 20px;margin-bottom:32px}
+.prop-notice-icon{font-size:16px;flex-shrink:0;line-height:1.5}
+.prop-notice-text{font-size:13px;color:var(--text3);line-height:1.6}
+.prop-notice-text strong{color:var(--text2);font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.shot{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.shot img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.shot-cap{padding:12px 16px 14px;font-size:12px;color:var(--text3);line-height:1.55;border-top:1px solid var(--border)}
+.shot-cap b{color:var(--text2);font-weight:500}
+.phase-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px;font-size:13px}
+.phase-table th{background:var(--bg3);color:var(--text3);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:12px 16px;border-bottom:1px solid var(--border)}
+.phase-table td{padding:14px 16px;border-bottom:1px solid var(--border);color:var(--text2);font-weight:400;vertical-align:top;background:var(--bg2)}
+.phase-table tr:last-child td{border-bottom:none}
+.phase-table td b{color:var(--text);font-weight:500}
+.st{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.st.done{background:var(--green2);color:var(--green);border:1px solid rgba(48,209,88,.25)}
+.how{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-bottom:20px}
+.how figure{background:#0a0a0b;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.how svg{display:block;width:100%;height:auto}
+.steps{list-style:none;counter-reset:s;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.steps li{counter-increment:s;position:relative;padding-left:34px;font-size:14px;color:var(--text2);line-height:1.6}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--text);font-weight:500}
+.st.now{background:var(--accent2);color:var(--accent);border:1px solid rgba(41,151,255,.25)}
+.st.next{background:var(--bg3);color:var(--text3);border:1px solid var(--border2)}
+.lesson-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;margin-bottom:12px}
+.lesson-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.lesson-body{font-size:13px;color:var(--text2);line-height:1.65;font-weight:400}
+.proj-nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+@media(max-width:560px){.proj-nav-row{flex-wrap:wrap;gap:20px 16px}.proj-nav-row a:nth-child(2){order:3;flex-basis:100%;justify-content:center;text-align:center}.proj-nav-row a:nth-child(3){margin-left:auto}}
+.proj-nav-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s}
+.proj-nav-link:hover{color:var(--accent)}
+footer{padding:28px 44px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
+footer p{font-size:12px;color:var(--text3)}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .3s ease-out,transform .3s ease-out}
+.fade.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .fade{opacity:1 !important;transform:none !important}
+}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(max-width:768px){nav{padding:0 20px}.proj-hero-title{padding:20px}.proj-hero img{height:300px;max-height:none !important;object-fit:cover !important}.proj-content{padding:40px 20px 72px}.spec-grid{grid-template-columns:1fr}.gallery,.how{grid-template-columns:1fr}.metrics-row{grid-template-columns:1fr 1fr;gap:8px}.phase-table{font-size:12px}.phase-table td,.phase-table th{padding:10px 12px}.phase-table thead{display:none}.phase-table tr{display:block;border-bottom:1px solid var(--border)}.phase-table tr:last-child{border-bottom:none}.phase-table td{display:block;border-bottom:none;padding:4px 14px}.phase-table td:first-child{padding-top:14px}.phase-table td:last-child{padding-bottom:14px}footer{flex-direction:column;gap:8px}}</style>
+</head>
+<body>
+<nav>
+  <a href="index.html#projects" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
+  <a href="index.html" class="nav-logo">Luis Garcia</a>
+  <a href="index.html#contact" class="nav-cta">Contact</a>
+</nav>
+
+<!-- PHOTO SWAP 1: when a photo of the real machine exists, replace feeder-hero.jpg here and change the notice below to "Photo". -->
+<div class="proj-hero" style="margin-top:52px;position:relative;overflow:hidden;background:#0a0a0b">
+  <img src="images/feeder-hero.jpg" alt="CAD render of the bearing index feeder on a dark background: a blue magazine of stacked bearings above an orange pocket disk on a grey deck" width="1800" height="690" style="width:100%;max-width:1400px;margin:0 auto;aspect-ratio:1800/690;object-fit:contain;display:block" fetchpriority="high">
+</div>
+<div style="background:linear-gradient(to bottom,#0a0a0b,#000);border-bottom:1px solid var(--border)">
+  <div class="proj-hero-title" style="position:static;background:none;max-width:960px;margin:0 auto;padding:28px clamp(20px,4.6vw,44px) 30px">
+    <div class="proj-hero-label">04 · Personal Project · Nov 2026 – Present</div>
+    <h1 class="proj-hero-name">Bearing Index Feeder</h1>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
+      <div class="status-pill"><div class="status-dot"></div>In progress · Phase 1 printed, not tested yet</div>
+      <p class="media-notice">CAD render · powered version</p>
+    </div>
+  </div>
+</div>
+
+<div class="proj-content">
+
+  <div class="proj-section fade">
+    <p class="proj-p">A bench machine designed to release <strong>exactly one bearing per command</strong>, check that it dropped, and stop on a missed drop or a blocked outlet.</p>
+    <div class="metrics-row">
+      <div class="big-metric"><div class="big-metric-num">1</div><div class="big-metric-label">Bearing per command</div></div>
+      <div class="big-metric"><div class="big-metric-num">49 of 50</div><div class="big-metric-label">Single releases needed to pass</div></div>
+      <div class="big-metric"><div class="big-metric-num">4 s</div><div class="big-metric-label">Longest allowed median cycle</div></div>
+      <div class="big-metric"><div class="big-metric-num">$92</div><div class="big-metric-label">Estimated parts to buy, under a $150 cap</div></div>
+    </div>
+    <div class="tags-row">
+      <span class="tag">SolidWorks</span><span class="tag">SolidWorks API / Python</span><span class="tag">Part Feeding</span><span class="tag">Design for 3D Printing</span>
+      <span class="tag">Tolerance &amp; Fit</span><span class="tag">Servo Sizing</span><span class="tag">Arduino / C++</span><span class="tag">Fault Handling</span><span class="tag">Test Planning</span>
+    </div>
+    <div class="prop-notice" style="margin-bottom:0">
+      <div class="prop-notice-text"><strong>Nothing here has been measured yet.</strong> The Phase 1 parts are printed and not yet assembled or tested. The numbers on this page are design values, estimates or pass limits. Results stay marked “Not tested” until I have data.</div>
+    </div>
+  </div>
+
+  <div class="proj-section fade">
+    <h2 class="proj-section-label">Why I'm Building It</h2>
+    <p class="proj-p">Most of my work so far has been mechanical: fixtures, tooling and mounts. I wanted a machine small enough that the sensing, sequencing and fault handling are mine too.</p>
+    <p class="proj-p">Feeding one part at a time sounds simple, but it can fail quietly. Two bearings can come through together, one can hang at the exit, or the machine can report a drop that never happened. The design has to prevent each of those or catch it.</p>
+  </div>
+
+  <div class="proj-section fade">
+    <h2 class="proj-section-label">How It Works</h2>
+    <div class="how">
+      <figure>
+        <svg viewBox="0 0 1200 900" role="img" aria-label="Labelled CAD render of the feeder: magazine on top, pocket disk and printed deck below it, servo under the deck, and a catch cartridge under the outlet">
+          <image href="images/feeder-cover.jpg" width="1200" height="900"/>
+          <g stroke="#f5f5f7" stroke-width="2.5" fill="#f5f5f7" font-family="Inter,sans-serif" font-size="38" font-weight="500">
+            <path d="M760 110L600 150"/><circle cx="600" cy="150" r="7"/><text stroke="none" x="770" y="122" text-anchor="start">Magazine</text>
+            <path d="M895 240L770 300"/><circle cx="770" cy="300" r="7"/><text stroke="none" x="905" y="250" text-anchor="start">Pocket disk</text>
+            <path d="M345 255L430 318"/><circle cx="430" cy="318" r="7"/><text stroke="none" x="20" y="262" text-anchor="start">Bearing in pocket</text>
+            <path d="M975 508L745 535"/><circle cx="745" cy="535" r="7"/><text stroke="none" x="985" y="520" text-anchor="start">Servo</text>
+            <path d="M300 748L440 640"/><circle cx="440" cy="640" r="7"/><text stroke="none" x="20" y="760" text-anchor="start">Catch cartridge</text>
+          </g>
+        </svg>
+        <figcaption class="shot-cap"><b>CAD render</b> — powered version, partway through a move.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><b>Stack.</b> Up to five 608 bearings (22 × 8 × 7 mm) sit in the magazine.</li>
+        <li><b>Index.</b> The disk turns 90° and carries the bottom bearing to the outlet. A fixed bridge holds the rest back.</li>
+        <li><b>Drop.</b> The floor ends at the outlet, so the bearing falls through.</li>
+        <li><b>Confirm.</b> An infrared beam looks for the drop. If it is missing or the outlet is blocked, the controller releases the servo and waits for a reset. One beam can’t tell two touching bearings from one, so I’ll count drops on video.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- PHOTO SWAP 2: remove these comment marks once the photos are in images/ (4:3, under 200 KB each).
+  <div class="proj-section fade">
+    <h2 class="proj-section-label">The Build</h2>
+    <div class="gallery">
+      <figure class="shot"><img src="images/feeder-photo-parts.jpg" alt="Printed Phase 1 parts laid out on a bench" loading="lazy"><figcaption class="shot-cap"><b>Phase 1 parts</b> (photo).</figcaption></figure>
+      <figure class="shot"><img src="images/feeder-photo-hand-trial.jpg" alt="Assembled feeder with the hand-turned hub fitted" loading="lazy"><figcaption class="shot-cap"><b>Hand trial</b> (photo).</figcaption></figure>
+    </div>
+  </div>
+  -->
+
+  <div class="proj-section fade">
+    <h2 class="proj-section-label">Design Decisions</h2>
+    <div class="lesson-card">
+      <div class="lesson-title">The gap decides how many come through</div>
+      <div class="lesson-body">The slot above the deck is 7.4 mm. One 7 mm bearing fits with 0.4 mm to spare, and two stacked would need 14 mm. A few tenths of print error matters here, so I printed the spacer that sets the gap in three heights and will choose one after measuring.</div>
+    </div>
+    <div class="lesson-card">
+      <div class="lesson-title">The pocket has to let go</div>
+      <div class="lesson-body">A tilted 608 bearing is about 22.94 mm across its rounded corners (calculated). In a drop simulation, bearings started to hang once the pocket was smaller than about 22.95 mm, and printed holes usually come out small. So I check the pocket first and sand it if I have to.</div>
+    </div>
+    <div class="lesson-card">
+      <div class="lesson-title">Turned by hand first, powered second</div>
+      <div class="lesson-body">A printed hub lets me turn the disk by hand. The feeder has to pass 20 hand cycles before I buy the power supply, sensor and servo horn. If the geometry is wrong, I find out before spending on electronics.</div>
+    </div>
+    <div class="lesson-card">
+      <div class="lesson-title">The sensor sits off-centre on purpose</div>
+      <div class="lesson-body">A 608 has an 8 mm hole through the middle. The infrared beam is placed 7.5 mm off the drop line so it should cross the steel ring and not the hole.</div>
+    </div>
+    <div class="lesson-card">
+      <div class="lesson-title">The servo margin is thin, so drag gets checked</div>
+      <div class="lesson-body">The estimate is 0.08 N·m to slide a bearing out from under a full stack, and the design allows for three times that. Against a limit of 30% of the servo's stall torque, that leaves a margin of about 1.15×. Too much drag in the hand trial means changing the parts, not pushing the servo harder.</div>
+    </div>
+  </div>
+
+  <div class="proj-section fade">
+    <h2 class="proj-section-label">Pass Limits and Results</h2>
+    <p class="proj-p">I set these limits before building anything, so the machine can fail them.</p>
+    <table class="phase-table">
+      <thead><tr><th>Test</th><th>Pass limit</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><b>Hand trial</b></td><td>20 correct single drops, turned by hand, with no binding</td><td><span class="st next">Not tested</span></td></tr>
+        <tr><td><b>Single release</b></td><td>Exactly one bearing on at least 49 of 50 commands, counted separately on video</td><td><span class="st next">Not tested</span></td></tr>
+        <tr><td><b>Outlet position</b></td><td>Pocket within 1.0 mm of the outlet centre, over 10 approaches</td><td><span class="st next">Not tested</span></td></tr>
+        <tr><td><b>Cycle time</b></td><td>Median of 4 s or less, from command back to home</td><td><span class="st next">Not tested</span></td></tr>
+        <tr><td><b>Fault handling</b></td><td>A missed drop or blocked outlet stops the machine within 3 s, five tries each</td><td><span class="st next">Not tested</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="proj-section fade">
+    <h2 class="proj-section-label">Where It Stands</h2>
+    <table class="phase-table">
+      <thead><tr><th>Stage</th><th>What it covers</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Design</b></td><td>SolidWorks parts and assemblies with no interferences in CAD. The controller code compiles but has not run on the machine.</td><td><span class="st done">Done</span></td></tr>
+        <tr><td><b>Phase 1 parts</b></td><td>Printed in PETG at a makerspace, December 2026.</td><td><span class="st done">Printed</span></td></tr>
+        <tr><td><b>Hand trial</b></td><td>Measure the bearings and the printed pocket, assemble, then run 20 hand cycles.</td><td><span class="st now">Next</span></td></tr>
+        <tr><td><b>Powered run</b></td><td>Add the servo, sensor and controller, then run the 50-command test.</td><td><span class="st next">Later</span></td></tr>
+        <tr><td><b>Automatic return</b></td><td>A small lift that puts each bearing back in the magazine. A simulation of the current design returned only 46–73% of bearings and it needs about 99%, so I stopped before printing it.</td><td><span class="st next">On hold</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="proj-nav-row fade">
+    <a href="project-winch.html" class="proj-nav-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Towed-Sensor Winch</a>
+    <a href="index.html#projects" class="proj-nav-link">All projects</a>
+    <a href="project-dbf.html" class="proj-nav-link">Design-Build-Fly<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Luis Garcia · Kansas City, MO</p>
+  <p>ME · WashU McKelvey · HSF Scholar</p>
+</footer>
+<script>const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const s=Array.from(e.target.parentElement?.children||[]).filter(c=>c.classList.contains('fade'));const i=Math.min(s.indexOf(e.target),4);setTimeout(()=>e.target.classList.add('in'),i*80);obs.unobserve(e.target);}});},{threshold:0.05,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('in');}else{obs.observe(el);}});</script>
+</body>
+</html>

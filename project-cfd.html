@@ -36,7 +36,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .proj-hero-label{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 .proj-hero-name{font-size:clamp(24px,3.5vw,44px);font-weight:600;color:#fff;letter-spacing:-.03em;line-height:1.1}
 .video-badge{position:absolute;top:20px;right:20px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:5px 12px;font-size:12px;color:rgba(255,255,255,0.6);letter-spacing:.04em;backdrop-filter:blur(8px);}
-.video-dot{width:5px;height:5px;background:#ff3b30;border-radius:50%;box-shadow:none}
+.video-dot{width:5px;height:5px;background:var(--accent);border-radius:50%;box-shadow:none}
+.vid-wrap{position:relative}
+.vid-toggle{position:absolute;right:12px;bottom:12px;z-index:4;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#fff;cursor:pointer;transition:background .2s}
+.vid-toggle:hover{background:rgba(0,0,0,.85)}
+.vid-toggle:focus-visible{border-radius:50%}
+.vid-toggle svg{width:16px;height:16px;fill:currentColor}
+.vid-toggle .i-play,.vid-toggle.is-paused .i-pause{display:none}
+.vid-toggle.is-paused .i-play{display:block}
+.proj-hero .vid-toggle{top:12px;left:20px;right:auto;bottom:auto}
 .proj-content{max-width:960px;margin:0 auto;padding:64px 44px 96px}
 .proj-section{margin-bottom:60px}
 .proj-section-label{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
@@ -64,7 +72,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .lesson-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;margin-bottom:12px}
 .lesson-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
 .lesson-body{font-size:13px;color:var(--text2);line-height:1.65;font-weight:400}
-.proj-nav-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+.proj-nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+@media(max-width:560px){.proj-nav-row{flex-wrap:wrap;gap:20px 16px}.proj-nav-row a:nth-child(2){order:3;flex-basis:100%;justify-content:center;text-align:center}.proj-nav-row a:nth-child(3){margin-left:auto}}
 .proj-nav-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s}
 .proj-nav-link:hover{color:var(--accent)}
 footer{padding:28px 44px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
@@ -82,19 +91,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </head>
 <body>
 <nav>
-  <a href="index.html" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
+  <a href="index.html#projects" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
   <a href="index.html" class="nav-logo">Luis Garcia</a>
   <a href="index.html#contact" class="nav-cta">Contact</a>
 </nav>
 
-<div class="proj-hero">
+<div class="proj-hero vid-wrap">
   <div class="hero-video-wrap">
     <video autoplay loop muted playsinline>
       <source src="images/cfd-sim.mp4" type="video/mp4">
     </video>
   </div>
   <div class="proj-hero-overlay"></div>
-  <div class="video-badge"><div class="video-dot"></div>Live simulation</div>
+  <div class="video-badge"><div class="video-dot"></div>Simulation result</div>
+  <button type="button" class="vid-toggle" data-video="blood flow simulation" aria-label="Pause video: blood flow simulation"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
   <div class="proj-hero-title">
     <div class="proj-hero-label">06 · Computational Mechanics &amp; AI Lab · WashU · May – Aug 2025</div>
     <h1 class="proj-hero-name">CFD + Machine Learning —<br>Hemodynamic Simulations</h1>
@@ -117,18 +127,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Overview</div>
+    <h2 class="proj-section-label">Overview</h2>
     <p class="proj-p">Summer research at WashU’s Computational Mechanics &amp; AI Lab under <strong>Dr. Fanwei Kong</strong>, mentored by Yusuf Ozturk (Graduate). The project focused on replacing a legacy Fortran-based cardiovascular solver with a modern, ML-extensible Python pipeline — and coupling it with a 3D CFD solver to simulate realistic cardiac hemodynamics.</p>
     <p class="proj-p">The video above shows the hemodynamic velocity field through the heart ventricle — the kind of simulation that traditionally takes hours per run. The goal was to make this fast enough for real-time parameter studies and eventual patient-specific modeling.</p>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">3D–0D Coupled Model</div>
+    <h2 class="proj-section-label">3D–0D Coupled Model</h2>
     <p class="proj-p">The core architecture couples a <strong>3D fluid dynamics solver</strong> (full Navier-Stokes, finite element) with a <strong>0D cardiovascular circulation model</strong> — a lumped-parameter electrical analog of the heart and vasculature. The two solvers exchange pressure and flow data at each timestep through direct function calls, no file I/O.</p>
     <div class="img-2col">
       <div class="img-box white">
         <img src="images/cfd-diagram.jpg" alt="3D-0D Coupling Diagram" fetchpriority="high">
-        <div class="img-caption">Coupled 3D fluid dynamics + 0D cardiovascular circulation model — pressure/flow interface</div>
+        <div class="img-caption">Coupled 3D fluid dynamics + 0D cardiovascular circulation model — pressure/flow interface. Adapted from <a href="https://doi.org/10.1016/j.jcp.2024.112885" target="_blank" rel="noopener" style="color:var(--accent)">Zingaro et al., J. Comput. Phys., 2024</a>.</div>
       </div>
       <div class="img-box white">
         <img src="images/cfd-cover.jpg" alt="Hemodynamic Velocity Field" loading="lazy">
@@ -138,7 +148,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">WUSEF Symposium Presentation</div>
+    <h2 class="proj-section-label">WUSEF Symposium Presentation</h2>
     <p class="proj-p">Findings were presented at the <strong>WashU Summer Engineering Fellowship (WUSEF) symposium</strong>. The poster covers the full pipeline: background motivation, coupled model architecture, implementation details, and validated results showing physiologically accurate valve pressure waveforms.</p>
     <div class="poster-wrap">
       <div class="poster-label">WUSEF 2025 Symposium</div>
@@ -148,7 +158,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Technical Work</div>
+    <h2 class="proj-section-label">Technical Work</h2>
     <ul class="proj-buls">
       <li>Architected <strong>Physics-Informed Neural Networks (PINNs)</strong> in PyTorch encoding governing Navier-Stokes equations directly into the loss function — achieving <strong>1000× reduction in simulation time</strong> vs. traditional 3D CFD solvers</li>
       <li>Built modular Python pipeline to <strong>translate legacy Fortran 0D cardiovascular solver</strong> — implementing RK4 integrators, Newton iterations, time-varying elastance and valve logic from scratch</li>
@@ -159,7 +169,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Lessons Learned</div>
+    <h2 class="proj-section-label">Lessons Learned</h2>
     <div class="lesson-card"><div class="lesson-title">Legacy code is documentation in disguise</div><div class="lesson-body">The Fortran solver had no comments and no documentation. Reading it line by line to understand what each variable represented taught me more about cardiovascular modeling than any paper. Translating it forced a level of understanding that just using a modern library would have skipped entirely.</div></div>
     <div class="lesson-card"><div class="lesson-title">PINNs are powerful but not magic</div><div class="lesson-body">The 1000× speedup is real but comes with tradeoffs — PINNs struggle near discontinuities like valve opening/closing events. Understanding where the physics-based constraints help vs. where they fight the optimizer was the hardest part of the project.</div></div>
     <div class="lesson-card"><div class="lesson-title">Validation is the whole job</div><div class="lesson-body">A fast solver that gives wrong answers is worse than a slow solver. Every result had to be checked against physiological reference data and conservation laws before it meant anything. I learned to be skeptical of my own outputs by default.</div></div>
@@ -168,7 +178,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <div class="proj-nav-row fade">
     <a href="project-dbf.html" class="proj-nav-link"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Design-Build-Fly</a>
     <a href="index.html#projects" class="proj-nav-link">All projects</a>
-    <a href="project-cad.html" class="proj-nav-link">CAD Portfolio<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="project-biw.html" class="proj-nav-link">BIW Manufacturing<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
   </div>
 
 </div>
@@ -178,6 +188,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   <p>ME · WashU McKelvey · HSF Scholar</p>
 </footer>
 <script>
+const calmMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.vid-toggle[data-video]').forEach(btn=>{
+  const v=btn.closest('.vid-wrap').querySelector('video');
+  const sync=()=>{
+    btn.classList.toggle('is-paused',v.paused);
+    btn.setAttribute('aria-label',(v.paused?'Play':'Pause')+' video: '+btn.dataset.video);
+  };
+  v.addEventListener('play',sync);
+  v.addEventListener('pause',sync);
+  btn.addEventListener('click',()=>{if(v.paused)v.play();else v.pause();});
+  if(calmMotion){v.removeAttribute('autoplay');v.pause();}
+  sync();
+});
 const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const s=Array.from(e.target.parentElement?.children||[]).filter(c=>c.classList.contains('fade'));const i=Math.min(s.indexOf(e.target),4);setTimeout(()=>e.target.classList.add('in'),i*80);obs.unobserve(e.target);}});},{threshold:0.05,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.fade').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('in');}else{obs.observe(el);}});
 </script>

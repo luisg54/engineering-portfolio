@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Model 3 BIW Manufacturing — Luis Garcia</title>
-<meta name="description" content="Model 3 body-in-white work at Tesla Fremont: EOAT locating hardware and a spot-weld cycle-time cut running in production, plus OEM fixture reverse-engineering.">
+<meta name="description" content="Model 3 body-in-white work at Tesla Fremont: EOAT locating hardware and a spot-weld cycle-time cut, both in production at roll-off, plus OEM fixture reverse-engineering.">
 <link rel="canonical" href="https://luisg54.github.io/engineering-portfolio/project-biw.html">
 <meta property="og:title" content="Model 3 BIW Manufacturing — Luis Garcia">
-<meta property="og:description" content="Model 3 body-in-white work at Tesla Fremont: EOAT locating hardware and a spot-weld cycle-time cut running in production, plus OEM fixture reverse-engineering.">
+<meta property="og:description" content="Model 3 body-in-white work at Tesla Fremont: EOAT locating hardware and a spot-weld cycle-time cut, both in production at roll-off, plus OEM fixture reverse-engineering.">
 <meta property="og:image" content="https://luisg54.github.io/engineering-portfolio/images/biw.jpg">
 <meta property="og:url" content="https://luisg54.github.io/engineering-portfolio/project-biw.html">
 <meta property="og:type" content="article">
@@ -102,7 +102,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .lesson-body{font-size:13px;color:var(--text2);line-height:1.65;font-weight:400}
 
 /* nav bottom */
-.proj-nav-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+.proj-nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+@media(max-width:560px){.proj-nav-row{flex-wrap:wrap;gap:20px 16px}.proj-nav-row a:nth-child(2){order:3;flex-basis:100%;justify-content:center;text-align:center}.proj-nav-row a:nth-child(3){margin-left:auto}}
 .proj-nav-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s}
 .proj-nav-link:hover{color:var(--accent)}
 
@@ -132,7 +133,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </head>
 <body>
 <nav>
-  <a href="index.html" class="nav-back">
+  <a href="index.html#projects" class="nav-back">
     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
     All Projects
   </a>
@@ -153,7 +154,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
   <div class="proj-section fade">
     <div class="metrics-row">
-      <div class="big-metric" style="border-color:rgba(48,209,88,0.25)"><div class="big-metric-num" style="color:var(--green)">3</div><div class="big-metric-label">Changes running in production</div></div>
+      <div class="big-metric" style="border-color:rgba(48,209,88,0.25)"><div class="big-metric-num" style="color:var(--green)">3</div><div class="big-metric-label">Changes in production at roll-off</div></div>
       <div class="big-metric"><div class="big-metric-num">25-part</div><div class="big-metric-label">Live-line validation, zero issues</div></div>
       <div class="big-metric"><div class="big-metric-num">75→65s</div><div class="big-metric-label">Station cycle time (−13%)</div></div>
       <div class="big-metric"><div class="big-metric-num">$88K</div><div class="big-metric-label">OEM quote the in-house drawings replace</div></div>
@@ -165,8 +166,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">What Shipped</div>
-    <p class="proj-p">Five workstreams on the Model 3 body-in-white line during my co-op. Three were built, installed and are running in production; two were designed and handed to fabrication. The status column says which is which.</p>
+    <h2 class="proj-section-label">What Shipped</h2>
+    <p class="proj-p">Five workstreams on the Model 3 body-in-white line during my co-op. Three were built, installed and running in production when I left in August 2026. The calibration fixture was machined and installed after I left, and the OEM clamps stopped at drawings. The status column says which is which.</p>
     <div class="status-list">
       <a class="status-row" href="#eoat">
         <span class="status-name">EOAT locating feature redesign</span>
@@ -190,20 +191,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </a>
       <a class="status-row" href="#tcp">
         <span class="status-name">TCP calibration check fixture</span>
-        <span class="status-role">4-part fixture design, drawings released</span>
-        <span class="st hold">In fabrication</span>
+        <span class="status-role">4-part fixture design, drawings released; built after I left</span>
+        <span class="st live">Installed</span>
       </a>
     </div>
   </div>
 
   <div class="proj-section fade" id="eoat">
-    <div class="proj-section-label">EOAT Locating Feature — In Production</div>
+    <h2 class="proj-section-label">EOAT Locating Feature — In Production</h2>
     <p class="proj-p">A bowl-feeder installation blocked one of the two locating features on a robot's end-of-arm tool. The pick still worked, but the part was no longer fully constrained. I measured the existing hardware and surrounding geometry, then designed replacement locating hardware in CATIA V5 that restores <strong>full 6-DOF part constraint</strong> while clearing the new feeder.</p>
     <ul class="proj-buls">
       <li><strong>2 locating-assembly variants covering 3 fixtures</strong>, built from standard NAAMS components plus custom brackets and a 17-4 PH stainless upper locator</li>
       <li>Produced the manufacturing drawings and carried the design through machining, finishing and assembly</li>
       <li><strong>Physically installed the tooling on the line myself</strong></li>
-      <li><strong>25-part live-line validation with no issues</strong>, followed by production monitoring — the hardware is running in production</li>
+      <li><strong>25-part live-line validation with no issues</strong>, followed by production monitoring — the hardware was in production at roll-off</li>
     </ul>
     <a class="deep-link" href="project-eoat.html">Full write-up: constraint analysis, design requirements and validation
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -211,7 +212,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade" id="cycle">
-    <div class="proj-section-label">Welding Cell Cycle Time — In Production</div>
+    <h2 class="proj-section-label">Welding Cell Cycle Time — In Production</h2>
     <p class="proj-p">In a three-robot FANUC spot-weld sequence, one robot ran roughly <strong>10 seconds longer than the other two and set the station cycle time</strong>. Working with two senior engineers, I reprogrammed an adjacent robot in teach mode to take over one weld and its approach and home points from the bottleneck robot, and supported the robot-zone handoff retiming.</p>
     <ul class="proj-buls">
       <li><strong>Station cycle time cut from 75 s to 65 s (−13%)</strong></li>
@@ -221,12 +222,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade" id="chamfer">
-    <div class="proj-section-label">Chamfered EOAT Clamp — In Production</div>
-    <p class="proj-p">A separate clamp on the same line was letting parts slide past the second locating pin. The clamp's contact face was too thick to engage cleanly where weld beads sit on the part ends. I redesigned it with a <strong>weld-bead clearance chamfer</strong>, had it machined in-house and installed it. It is running in production.</p>
+    <h2 class="proj-section-label">Chamfered EOAT Clamp — In Production</h2>
+    <p class="proj-p">A separate clamp on the same line was letting parts slide past the second locating pin. The clamp's contact face was too thick to engage cleanly where weld beads sit on the part ends. I redesigned it with a <strong>weld-bead clearance chamfer</strong>, had it machined in-house and installed it. It was in production at roll-off.</p>
   </div>
 
   <div class="proj-section fade" id="clamps">
-    <div class="proj-section-label">OEM Fixture Clamps — Drawings Complete</div>
+    <h2 class="proj-section-label">OEM Fixture Clamps — Drawings Complete</h2>
     <p class="proj-p">An OEM three-clamp fixture system used at eight production locations needed replacement parts, quoted at <strong>about $88,000 with a 10-month lead time</strong>. No original CAD existed. I reverse-engineered the clamp systems from the physical parts, modelled them in CATIA V5 and produced GD&amp;T drawings so they can be fabricated in-house.</p>
     <ul class="proj-buls">
       <li>Full reverse engineering from physical parts, toleranced for machinability</li>
@@ -236,12 +237,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade" id="tcp">
-    <div class="proj-section-label">TCP Calibration Fixture — In Fabrication</div>
-    <p class="proj-p">Designed a 4-part offline check fixture so stud-welding guns can be certified against one shared master setup (TCP drift up to 2.5&nbsp;mm), using datum-controlled locating, NAAMS L-blocks and 3-way shim adjustability. Drawings released; parts in machining — not yet installed.</p>
+    <h2 class="proj-section-label">TCP Calibration Fixture — Installed After My Co-Op</h2>
+    <p class="proj-p">Designed a 4-part offline check fixture so stud-welding guns can be certified against one shared master setup (TCP drift up to 2.5&nbsp;mm), using datum-controlled locating, NAAMS L-blocks and 3-way shim adjustability. I released the drawings, and the parts were in machining when I left in August 2026. The fixture was machined and installed after my co-op ended.</p>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Lessons Learned</div>
+    <h2 class="proj-section-label">Lessons Learned</h2>
     <div class="lesson-card">
       <div class="lesson-title">Prove it on the line before asking for it</div>
       <div class="lesson-body">On a production line, gut feel gets you nowhere. Every change — the cycle-time rebalance, the locating hardware, the clamp — had to be backed by what the line actually did: a live validation run, maintenance sign-off and production stability afterwards. Learning to prove a change before asking for it was as important as the mechanical design work.</div>
@@ -252,15 +253,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
     <div class="lesson-card">
       <div class="lesson-title">Say which work shipped</div>
-      <div class="lesson-body">Two of these five workstreams stopped at drawings, for good reasons — a bushing swap covered the immediate clamp need, and the TCP fixture was still in the machine shop when the co-op ended. Stating that plainly is what makes the three production claims believable.</div>
+      <div class="lesson-body">Two of these five workstreams were not in use when I left. A bushing swap covered the immediate clamp need, so that work stopped at drawings. The TCP fixture was still in the machine shop and was installed later. Stating that plainly is what makes the three production claims believable.</div>
     </div>
   </div>
 
 
   <div class="proj-nav-row fade">
-    <a href="project-cad.html" class="proj-nav-link">
+    <a href="project-cfd.html" class="proj-nav-link">
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-      CAD Portfolio
+      CFD Research
     </a>
     <a href="index.html#projects" class="proj-nav-link">All projects</a>
     <a href="project-eoat.html" class="proj-nav-link">

@@ -66,10 +66,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .prop-notice{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;margin-bottom:32px}
 .prop-notice-icon{font-size:18px;flex-shrink:0}
 .prop-notice-text{font-size:13px;color:var(--text3);line-height:1.5}
+.dof-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 12px}
+.dof{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.dof svg{display:block;width:100%;height:auto;background:#0f1013}
+.dof svg .t{font:600 13px Inter,sans-serif;fill:#a1a1a6;text-anchor:middle}
+.dof figcaption{padding:12px 16px 14px;font-size:13px;color:var(--text2);line-height:1.55;border-top:1px solid var(--border)}
+.dof figcaption b{display:block;color:var(--text);font-weight:500;margin-bottom:2px}
 .lesson-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:20px 24px;margin-bottom:12px}
 .lesson-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
 .lesson-body{font-size:13px;color:var(--text2);line-height:1.65;font-weight:400}
-.proj-nav-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+.proj-nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--border);padding-top:32px;margin-top:48px}
+@media(max-width:560px){.proj-nav-row{flex-wrap:wrap;gap:20px 16px}.proj-nav-row a:nth-child(2){order:3;flex-basis:100%;justify-content:center;text-align:center}.proj-nav-row a:nth-child(3){margin-left:auto}}
 .proj-nav-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s}
 .proj-nav-link:hover{color:var(--accent)}
 footer{padding:28px 44px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
@@ -82,11 +89,11 @@ footer p{font-size:12px;color:var(--text3)}
   .fade{opacity:1 !important;transform:none !important}
 }
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-@media(max-width:768px){nav{padding:0 20px}.proj-hero-title{padding:20px}.proj-content{padding:40px 20px 72px}.spec-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:8px}}</style>
+@media(max-width:768px){nav{padding:0 20px}.proj-hero-title{padding:20px}.proj-content{padding:40px 20px 72px}.spec-grid,.dof-row{grid-template-columns:1fr}footer{flex-direction:column;gap:8px}}</style>
 </head>
 <body>
 <nav>
-  <a href="index.html" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
+  <a href="index.html#projects" class="nav-back"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>All Projects</a>
   <a href="index.html" class="nav-logo">Luis Garcia</a>
   <a href="index.html#contact" class="nav-cta">Contact</a>
 </nav>
@@ -110,7 +117,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <div class="big-metric"><div class="big-metric-num">6-DOF</div><div class="big-metric-label">Full constraint restored</div></div>
       <div class="big-metric"><div class="big-metric-num">25</div><div class="big-metric-label">Parts in live-line validation</div></div>
       <div class="big-metric"><div class="big-metric-num">1 wk</div><div class="big-metric-label">Post-install monitoring</div></div>
-      <div class="big-metric" style="border-color:rgba(48,209,88,0.25)"><div class="big-metric-num" style="color:#30d158">Live</div><div class="big-metric-label">Running in production</div></div>
+      <div class="big-metric" style="border-color:rgba(48,209,88,0.25)"><div class="big-metric-num" style="color:#30d158">Live</div><div class="big-metric-label">In production at roll-off</div></div>
     </div>
     <div class="tags-row">
       <span class="tag">CATIA V5</span><span class="tag">NAAMS Components</span>
@@ -125,28 +132,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">The Problem</div>
+    <h2 class="proj-section-label">The Problem</h2>
     <div class="problem-box">
       <div class="problem-box-label">Constraint gap introduced by bowl feeder installation</div>
       <p class="proj-p" style="margin-bottom:0">A bowl feeder was installed on the Model 3 body-in-white line to automate part feeding. The robot's end-of-arm tool had two locating features that together achieved full 6-DOF constraint on each part before placement. The bowl feeder's track architecture physically blocked one of those features — it had to be removed to allow the pick to happen at all. The remaining feature constrained rotation only. X-Y translation was now uncontrolled.</p>
     </div>
     <p class="proj-p">The robot was still completing cycles — the pick worked — but without positional constraint, part placement accuracy depended entirely on repeatability of the feed track exit position. Given cycle volume and downstream precision requirements, this was not a sustainable condition.</p>
+    <div class="dof-row">
+      <figure class="dof">
+        <svg viewBox="0 0 280 200" role="img" aria-label="Schematic: a part located by two pins, one setting position and one stopping rotation"><rect x="50" y="62" width="180" height="76" rx="6" fill="#1b1d22" stroke="#5b6069" stroke-width="1.5"/><circle cx="86" cy="100" r="9" fill="#2997ff"/><text x="86" y="126" class="t">A</text><rect x="176" y="92" width="34" height="16" rx="8" fill="none" stroke="#5b6069" stroke-width="1.5"/><circle cx="193" cy="100" r="7" fill="#2997ff"/><text x="193" y="126" class="t">B</text></svg>
+        <figcaption><b>1. Original tool</b>Pin A sets position (X-Y). Pin B stops rotation. The part is fully located.</figcaption>
+      </figure>
+      <figure class="dof">
+        <svg viewBox="0 0 280 200" role="img" aria-label="Schematic: the feed track blocks the first pin, leaving the part free to slide in X and Y"><rect x="50" y="62" width="180" height="76" rx="6" fill="#1b1d22" stroke="#5b6069" stroke-width="1.5"/><rect x="66" y="22" width="40" height="156" rx="3" fill="#2a2c31" stroke="#8a8a90" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="176" y="92" width="34" height="16" rx="8" fill="none" stroke="#5b6069" stroke-width="1.5"/><circle cx="193" cy="100" r="7" fill="#2997ff"/><text x="193" y="126" class="t">B</text><g stroke="#f5f5f7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M122 100h36M150 94l8 6-8 6M130 94l-8 6 8 6"/><path d="M140 82v36M134 90l6-8 6 8M134 110l6 8 6-8"/></g><text x="86" y="194" class="t">track</text></svg>
+        <figcaption><b>2. Feeder installed</b>The feed track sits where pin A was, so A is removed. The part can now slide in X and Y.</figcaption>
+      </figure>
+      <figure class="dof">
+        <svg viewBox="0 0 280 200" role="img" aria-label="Schematic: a new pin placed clear of the feed track restores position control"><rect x="50" y="62" width="180" height="76" rx="6" fill="#1b1d22" stroke="#5b6069" stroke-width="1.5"/><rect x="66" y="22" width="40" height="156" rx="3" fill="#2a2c31" stroke="#8a8a90" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="140" cy="100" r="9" fill="#30d158"/><text x="140" y="126" class="t">new</text><rect x="176" y="92" width="34" height="16" rx="8" fill="none" stroke="#5b6069" stroke-width="1.5"/><circle cx="193" cy="100" r="7" fill="#2997ff"/><text x="193" y="126" class="t">B</text><text x="86" y="194" class="t">track</text></svg>
+        <figcaption><b>3. Redesign</b>A new pin sets X-Y again from a spot the track does not reach.</figcaption>
+      </figure>
+    </div>
+    <p class="media-notice">Generic schematic of the locating idea. Not the actual part, tool or station geometry.</p>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Design Requirements</div>
+    <h2 class="proj-section-label">Design Requirements</h2>
     <ul class="proj-buls">
       <li><strong>Restore full 6-DOF constraint</strong> on the part at pick — rotation already handled, new feature must control X-Y translation</li>
       <li><strong>Clear feed track geometry</strong> — the new feature cannot reintroduce the physical conflict that forced the original removal</li>
       <li><strong>No conflict at drop location</strong> — the feature must not interfere with part placement downstream; process analyzed carefully</li>
       <li><strong>No robot program overhaul</strong> — offset adjustments acceptable, full path reprogramming is not</li>
-      <li><strong>Two shared variants plus one station-specific variant</strong> — geometry adapted per fixture family</li>
+      <li><strong>Two variants covering three fixtures</strong> — geometry adapted per fixture family</li>
       <li><strong>Gripper upper jaw redesign</strong> — insufficient clearance for locating pin insertion; jaw must be thinned and bolt holes countersunk flush</li>
     </ul>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Design Solution</div>
+    <h2 class="proj-section-label">Design Solution</h2>
     <div class="solution-box">
       <div class="solution-box-label">New locating feature restoring full constraint</div>
       <p class="proj-p" style="margin-bottom:0">Designed a new locating feature in CATIA V5 that pins X-Y translation while clearing the feed track geometry. Real-life measurements taken directly from the gripper and part to establish accurate reference geometry — no reliance on potentially outdated CAD assembly state alone.</p>
@@ -158,7 +180,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <div class="spec-card-items">
           <div class="spec-card-item">NAAMS configurable components</div>
           <div class="spec-card-item">2 custom L-brackets — in-house machined</div>
-          <div class="spec-card-item">2 shared variants + 1 station variant</div>
+          <div class="spec-card-item">2 variants covering 3 fixtures</div>
           <div class="spec-card-item">DFM-reviewed with fellow engineer</div>
         </div>
       </div>
@@ -178,8 +200,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
           <div class="spec-card-item">BOM sourced from standard vendors</div>
           <div class="spec-card-item">Machined, assembled, and installed on line</div>
           <div class="spec-card-item">Drop location analyzed — no conflict</div>
-          <div class="spec-card-item">25-part live validation — no issues</div>
-          <div class="spec-card-item">1-week production monitoring with maintenance</div>
         </div>
       </div>
     </div>
@@ -188,12 +208,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <li>Real-life measurements taken from the physical gripper and part — used to validate CAD assembly state before committing to drawings</li>
       <li>Drop location process analyzed carefully — confirmed no downstream conflict introduced by new feature geometry</li>
       <li>Carried design through machining, finishing, assembly, and installation on the live line</li>
-      <li><strong>25-part live-line validation with no issues</strong>, followed by one week of production monitoring with maintenance — no issues attributed to the new locating hardware</li>
     </ul>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Production Validation</div>
+    <h2 class="proj-section-label">Production Validation</h2>
     <p class="proj-p">After installation, the tooling passed a structured validation sequence before full production release:</p>
     <ul class="proj-buls">
       <li><strong>Live-line trial:</strong> 25 consecutive parts with no constraint or placement issues</li>
@@ -203,12 +222,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Related Fix — Clamp Chamfer Redesign</div>
-    <p class="proj-p">During process analysis, an existing EOAT clamp was found interfering with weld beads on part ends — the contact face was too thick for clean engagement. Added a chamfer to thin the geometry at the clearance zone, machined in-house, and installed. Running in production.</p>
+    <h2 class="proj-section-label">Related Fix — Clamp Chamfer Redesign</h2>
+    <p class="proj-p">During process analysis, an existing EOAT clamp was found interfering with weld beads on part ends — the contact face was too thick for clean engagement. Added a chamfer to thin the geometry at the clearance zone, machined in-house, and installed. In production at roll-off.</p>
   </div>
 
   <div class="proj-section fade">
-    <div class="proj-section-label">Lessons Learned</div>
+    <h2 class="proj-section-label">Lessons Learned</h2>
     <div class="lesson-card">
       <div class="lesson-title">Measure the real thing, don't trust the CAD alone</div>
       <div class="lesson-body">The assembly model had been modified by multiple people over time. Taking physical measurements from the actual gripper and part on the line caught a discrepancy between the CAD state and what was actually built — early enough that it didn't affect the drawings. On a live production tool, assuming the CAD is ground truth is a mistake.</div>
@@ -219,7 +238,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
     <div class="lesson-card">
       <div class="lesson-title">Validate in production, not just on paper</div>
-      <div class="lesson-body">The 25-part live trial and week-long monitoring with maintenance gave stakeholders confidence that the fix held under real cycle loads — not just in a design review. Production status is stronger evidence than a drawing package alone.</div>
+      <div class="lesson-body">The live trial and the monitoring with maintenance gave stakeholders confidence that the fix held under real cycle loads — not just in a design review. Production status is stronger evidence than a drawing package alone.</div>
     </div>
   </div>
 

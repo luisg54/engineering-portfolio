@@ -95,7 +95,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .proj-links{display:flex;flex-direction:column;gap:8px;margin-top:2px}
 .proj-link{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:500;color:var(--accent);background:var(--accent2);border:1px solid rgba(41,151,255,.22);padding:12px 14px;border-radius:8px;text-decoration:none;transition:background .2s,border-color .2s}
 .proj-link svg{flex-shrink:0;transition:transform .2s}
-.metric.amber{background:rgba(255,179,0,.1);border-color:rgba(255,179,0,.22);color:#ffb300}
+.metric.plan{background:transparent;border-color:var(--border2);color:var(--text2)}
+.card-link{display:block;color:inherit;text-decoration:none}
+.card-link:focus-visible{outline-offset:-3px}
+.proj-card.wide{grid-column:span 2}
+.proj-card.wide .card-link{display:grid;grid-template-columns:1fr 1fr}
+.proj-card.wide .proj-body{align-self:center}
+.vid-wrap{position:relative}
+.vid-toggle{position:absolute;right:12px;bottom:12px;z-index:4;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.28);border-radius:50%;color:#fff;cursor:pointer;transition:background .2s}
+.vid-toggle:hover{background:rgba(0,0,0,.85)}
+.vid-toggle:focus-visible{border-radius:50%}
+.vid-toggle svg{width:16px;height:16px;fill:currentColor}
+.vid-toggle .i-play,.vid-toggle.is-paused .i-pause{display:none}
+.vid-toggle.is-paused .i-play{display:block}
+.proj-card .vid-toggle{top:12px;left:12px;right:auto;bottom:auto}
+.hero-toggle{right:44px;bottom:68px}
 .proj-cta svg{transition:transform .2s}
 @media (hover:hover){
   .proj-card{transition:border-color .25s,transform .25s,background .25s}
@@ -137,8 +151,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .exp-date{font-size:12px;color:var(--text3);white-space:nowrap}
 .exp-tog{width:24px;height:24px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:16px;line-height:1;transition:transform .25s,background .2s}
 .exp-card.open .exp-tog{transform:rotate(45deg);background:var(--accent2);color:var(--accent)}
-.exp-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
-.exp-card.open .exp-body{max-height:800px}
+.exp-h{font:inherit}
+.exp-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1),visibility .35s}
+.exp-card.open .exp-body{grid-template-rows:1fr;visibility:visible}
+.exp-clip{min-height:0;overflow:hidden}
 .exp-body-inner{padding:0 26px 24px;border-top:1px solid var(--border)}
 .exp-sub{margin-top:14px;padding:14px 18px;background:var(--bg2);border-radius:8px;border:1px solid var(--border)}
 .exp-sub-title{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
@@ -151,7 +167,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .c-links{display:flex;flex-direction:column;gap:10px}
 .c-link{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);text-decoration:none;transition:border-color .2s,background .2s}
 .c-link:hover{border-color:var(--accent);background:rgba(41,151,255,.04)}
-.c-icon{width:38px;height:38px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.c-icon{width:38px;height:38px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--accent);flex-shrink:0}
 .c-lbl{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
 .c-val{font-size:14px;color:var(--text)}
 .c-form{display:flex;flex-direction:column;gap:14px;justify-content:center}
@@ -163,6 +179,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .c-panel-btn:hover{opacity:.85}
 .c-panel-btn.out{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border2)}
 .c-panel-btn.out:hover{background:rgba(255,255,255,.12)}
+.nav-links .nav-resume{display:none}
+.nav-links.open .nav-resume{display:block}
 .nav-links.open{display:flex;position:fixed;top:52px;left:0;right:0;background:rgba(0,0,0,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-direction:column;padding:16px 24px 20px;gap:4px;z-index:199;list-style:none}
 .nav-links.open li{width:100%}
 .nav-links.open a{display:block;padding:12px 0;font-size:15px;color:var(--text2);text-decoration:none;border-bottom:1px solid var(--border)}
@@ -232,12 +250,12 @@ footer p{font-size:12px;color:var(--text3)}
   .home-hero-layer{transition:none}
   .home-hero-layer-overlay{display:none}
   .home-hero-layer-base{opacity:1;z-index:1}
-  .home-hero-video{display:none}
+  .home-hero-video,.hero-toggle{display:none}
   .home-hero-static{display:block}
 }
-@media(max-width:1100px){.proj-grid{grid-template-columns:1fr}.proj-card.featured{grid-column:span 1}.skills-grid{grid-template-columns:repeat(2,1fr)}.about-wrap{grid-template-columns:1fr;gap:40px}.contact-wrap{grid-template-columns:1fr;gap:40px}nav{padding:0 24px}section{padding:72px 24px}.home-hero-inner{padding-left:24px;padding-right:24px}}
+@media(max-width:1100px){.proj-grid{grid-template-columns:1fr}.proj-card.featured,.proj-card.wide{grid-column:span 1}.proj-card.wide .card-link{display:block}.skills-grid{grid-template-columns:repeat(2,1fr)}.about-wrap{grid-template-columns:1fr;gap:40px}.contact-wrap{grid-template-columns:1fr;gap:40px}nav{padding:0 24px}section{padding:72px 24px}.home-hero-inner{padding-left:24px;padding-right:24px}.hero-toggle{right:24px}}
 @media(max-width:640px){.nav-cta{display:none}}
-@media(max-width:640px){.nav-links:not(.open){display:none}.nav-toggle{display:flex;align-items:center;justify-content:center}.intro-bar{flex-wrap:wrap;padding:18px}.intro-actions{width:100%}.impact-strip{gap:18px 24px}.skills-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:8px;text-align:center}.home-hero-inner{padding-bottom:56px;max-width:100%}.home-hero-scrim{background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.22) 100%)}}
+@media(max-width:640px){.nav-links:not(.open){display:none}.nav-toggle{display:flex;align-items:center;justify-content:center}.intro-bar{flex-wrap:wrap;padding:18px}.intro-actions{width:100%}.impact-strip{gap:18px 24px}.skills-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:8px;text-align:center}.home-hero-inner{padding-bottom:56px;max-width:100%}.hero-toggle{bottom:52px}.home-hero-scrim{background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.22) 100%)}}
 </style>
 </head>
 <body>
@@ -250,8 +268,9 @@ footer p{font-size:12px;color:var(--text3)}
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="nav-resume"><a href="images/resume.pdf?v=2026-12-21">Resume</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">☰</button>
   <a href="#contact" class="nav-cta">Get in Touch</a>
 </nav>
 
@@ -282,12 +301,13 @@ footer p{font-size:12px;color:var(--text3)}
   <div class="home-hero-inner">
     <p class="home-brand">Luis Garcia</p>
     <h1 class="home-headline">Mechanical Engineer · WashU McKelvey · Manufacturing &amp; Robotics</h1>
-    <p class="home-support">WashU · Tesla Fremont · seeking Summer 2027</p>
+    <p class="home-support">Seeking Summer 2027 internship</p>
     <div class="home-ctas">
       <a href="images/resume.pdf?v=2026-12-21" class="intro-btn secondary" download="Luis_Garcia_Resume.pdf">Resume</a>
       <a href="#contact" class="intro-btn primary">Contact</a>
     </div>
   </div>
+  <button type="button" class="vid-toggle hero-toggle" id="heroToggle" aria-label="Pause background video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
 </header>
 
 <section id="projects">
@@ -298,20 +318,19 @@ footer p{font-size:12px;color:var(--text3)}
   </div>
   <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
     <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="filter-chip" data-filter="manufacturing" aria-pressed="false">Manufacturing</button>
-    <button type="button" class="filter-chip" data-filter="robotics" aria-pressed="false">Robotics</button>
+    <button type="button" class="filter-chip" data-filter="manufacturing" aria-pressed="false">Manufacturing &amp; Robotics</button>
     <button type="button" class="filter-chip" data-filter="simulation" aria-pressed="false">Simulation</button>
     <button type="button" class="filter-chip" data-filter="aerospace" aria-pressed="false">Aerospace</button>
     <button type="button" class="filter-chip" data-filter="design" aria-pressed="false">Design &amp; CAD</button>
   </div>
   <div class="proj-grid">
 
-    <article class="proj-card hub featured fade" data-cat="manufacturing robotics">
+    <article class="proj-card hub featured fade" data-cat="manufacturing">
       <div class="proj-cover letterbox"><img src="images/biw.jpg" alt="Model 3 body-in-white manufacturing" fetchpriority="high"><div class="proj-cover-overlay"></div></div>
       <div class="proj-body">
         <div class="proj-num">01 — Featured · Tesla Fremont · Jan – Aug 2026</div>
         <h3 class="proj-name">Model 3 Body-in-White Manufacturing</h3>
-        <p class="proj-desc">Welding cell cycle-time optimization, OEM fixture reverse-engineering, and EOAT locating hardware on the live Model 3 body-in-white line — designed, machined, installed, and validated in production.</p>
+        <p class="proj-desc">Welding cell cycle-time optimization and EOAT locating hardware, installed and validated in production on the live Model 3 body-in-white line — plus OEM fixture reverse-engineering and a calibration fixture.</p>
         <div class="proj-metrics"><span class="metric">↓ 10s cycle time</span><span class="metric">$88K OEM path</span><span class="metric">6-DOF restored</span><span class="metric">In production</span></div>
         <div class="proj-tags"><span class="tag">CATIA V5</span><span class="tag">FANUC</span><span class="tag">NAAMS</span><span class="tag">GD&amp;T</span><span class="tag">17-4 PH S.S.</span><span class="tag">In-House Machining</span></div>
         <div class="proj-links">
@@ -321,7 +340,7 @@ footer p{font-size:12px;color:var(--text3)}
       </div>
     </article>
 
-    <article class="proj-card hub fade" data-cat="robotics manufacturing">
+    <article class="proj-card hub fade" data-cat="manufacturing">
       <div class="proj-cover portrait"><img src="images/optimus.jpg" alt="Optimus humanoid robot on the training facility floor" loading="lazy"><div class="proj-cover-overlay"></div></div>
       <div class="proj-body">
         <div class="proj-num">02 · Tesla Fremont · Jan – Aug 2026</div>
@@ -342,28 +361,10 @@ footer p{font-size:12px;color:var(--text3)}
       </div>
     </article>
 
-    <a class="proj-card fade" data-cat="robotics design manufacturing" href="project-automation-cell.html">
-      <div class="proj-cover portrait"><img src="images/arm-cover.jpg?v=revd-w" alt="Isometric SolidWorks view of the Revision D 4-DOF servo arm prototype with its modular parallel gripper, on a white background" loading="lazy" style="background:#fff"></div>
-      <div class="proj-body">
-        <div class="proj-num">03 · Personal Project · Jun 2026 – Present</div>
-        <h3 class="proj-name">EOAT Automation Cell — 4-DOF Arm Prototype</h3>
-        <p class="proj-desc">Solo-designed pick cell: a 4-DOF servo arm in SolidWorks with bearing-supported joints, a modular parallel gripper, first-principles torque sizing, and a staged plan to PLC-supervised control and measured validation. Now on Revision D — nothing built or measured yet.</p>
-        <div class="proj-metrics">
-          <span class="metric amber">Design phase</span>
-          <span class="metric">198-component assembly</span>
-          <span class="metric">4 actuated DOF</span>
-        </div>
-        <div class="proj-tags">
-          <span class="tag">SolidWorks 2026</span><span class="tag">SolidWorks API</span><span class="tag">3D Printing</span><span class="tag">Servo Sizing</span><span class="tag">Parallel Gripper</span><span class="tag">Micro820 PLC</span>
-        </div>
-        <div class="proj-cta">View project <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-      </div>
-    </a>
-
     <a class="proj-card fade" data-cat="aerospace design" href="project-winch.html">
       <div class="proj-cover portrait"><img src="images/m3-final-cover.jpg" alt="CAD render of the final towed-sensor winch bench prototype with the black sensor latched under the guide" loading="lazy" style="object-position:center;background:#000"></div>
       <div class="proj-body">
-        <div class="proj-num">04 · MEMS 4110 Design Project · Fall 2026</div>
+        <div class="proj-num">03 — Featured · MEMS 4110 Design Project · Fall 2026</div>
         <h3 class="proj-name">Towed-Sensor Winch &amp; Light Sensor</h3>
         <p class="proj-desc">MEMS 4110 design project: a motor-driven winch that lets a ~1 kg lit sensor out on a cable and reels it back in. Final prototype tested — 5 of 5 out-and-back, 0 fan turns in 30 s, lights on command.</p>
         <div class="proj-metrics">
@@ -373,6 +374,24 @@ footer p{font-size:12px;color:var(--text3)}
         </div>
         <div class="proj-tags">
           <span class="tag">SolidWorks</span><span class="tag">Mechanism Design</span><span class="tag">Design for Assembly</span><span class="tag">3D Printing</span><span class="tag">Arduino</span>
+        </div>
+        <div class="proj-cta">View project <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card fade" data-cat="manufacturing design" href="project-bearing-feeder.html">
+      <div class="proj-cover portrait"><img src="images/feeder-cover.jpg" alt="CAD render of the bearing index feeder: a blue magazine of stacked bearings over an orange pocket disk on a grey printed deck" loading="lazy" style="object-position:center;background:#0a0a0b"></div>
+      <div class="proj-body">
+        <div class="proj-num">04 · Personal Project · Nov 2026 – Present</div>
+        <h3 class="proj-name">Bearing Index Feeder</h3>
+        <p class="proj-desc">A bench machine designed to release exactly one bearing per command, confirm each drop with a sensor, and stop on a fault. The first set of parts is printed. Testing comes next, so there are no results yet.</p>
+        <div class="proj-metrics">
+          <span class="metric">Phase 1 printed</span>
+          <span class="metric plan">Testing next</span>
+          <span class="metric plan">Goal: 49 of 50 single releases</span>
+        </div>
+        <div class="proj-tags">
+          <span class="tag">SolidWorks</span><span class="tag">Part Feeding</span><span class="tag">Design for 3D Printing</span><span class="tag">Arduino</span><span class="tag">Fault Handling</span><span class="tag">Test Planning</span>
         </div>
         <div class="proj-cta">View project <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
@@ -389,7 +408,8 @@ footer p{font-size:12px;color:var(--text3)}
       </div>
     </a>
 
-    <a class="proj-card fade" data-cat="simulation" href="project-cfd.html">
+    <article class="proj-card wide vid-wrap fade" data-cat="simulation">
+      <a class="card-link" href="project-cfd.html">
       <div class="proj-cover portrait" style="position:relative;overflow:hidden">
         <video id="cfdVideo" autoplay loop muted playsinline poster="images/cfd-cover.jpg" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0">
           <source src="images/cfd-sim.mp4" type="video/mp4">
@@ -404,19 +424,9 @@ footer p{font-size:12px;color:var(--text3)}
         <div class="proj-tags"><span class="tag">PyTorch</span><span class="tag">PINNs</span><span class="tag">CFD</span></div>
         <div class="proj-cta">View project <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
       </div>
-    </a>
-
-    <a class="proj-card fade" data-cat="design" href="project-cad.html">
-      <div class="proj-cover whitebg"><img src="images/cad-assembly.jpg" alt="SolidWorks assembly drawing from the CAD portfolio" loading="lazy"><div class="proj-cover-overlay" style="opacity:0"></div></div>
-      <div class="proj-body">
-        <div class="proj-num">07 · CAD Portfolio · SolidWorks &amp; GD&amp;T</div>
-        <h3 class="proj-name">Computer-Aided Design Projects</h3>
-        <p class="proj-desc">Full assembly, sub-assembly, detail drawings and exploded views per ASME Y14.5 GD&amp;T. Foosball table full mechanical design.</p>
-        <div class="proj-tags"><span class="tag">SolidWorks</span><span class="tag">GD&amp;T</span><span class="tag">Technical Drawings</span></div>
-        <div class="proj-cta">View project <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-      </div>
-    </a>
-
+      </a>
+      <button type="button" class="vid-toggle" data-video="blood flow simulation" aria-label="Pause video: blood flow simulation"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
+    </article>
 
   </div>
 </section>
@@ -431,13 +441,13 @@ footer p{font-size:12px;color:var(--text3)}
     <div class="fade">
       <p class="about-p"><strong>Mechanical Engineering student at Washington University in St. Louis</strong> (McKelvey School of Engineering, expected Dec 2027). GPA: 3.80 · Dean's List · HSF Scholar · Kessler Scholar.</p>
       <p class="about-p">Completed an extended co-op at <strong>Tesla Fremont</strong> (Jan–Aug 2026) across Model 3 body-in-white manufacturing, humanoid training-data hardware deployment, and the Optimus Academy facility layout program.</p>
-      <p class="about-p">Currently building an <strong><a href="project-automation-cell.html" style="color:var(--accent);text-decoration:none">automated pick cell</a></strong> end to end on my own — 4-DOF arm design, motion control, and PLC supervisory logic — to own the layers of an automation cell I didn't own on the floor.</p>
+      <p class="about-p">Currently building a <strong><a href="project-bearing-feeder.html" style="color:var(--accent);text-decoration:none">bearing index feeder</a></strong> as a personal project — a bench machine designed to release one part per command — so the sensing, sequencing, and fault handling are mine too.</p>
       <p class="about-p">My approach is physics-first — designs that are manufacturable, measurable, and maintainable on a production floor, not just on paper.</p>
       <div class="impact-strip fade" aria-label="Selected impact metrics">
         <div class="impact-item"><div class="impact-num"><b>10s</b></div><div class="impact-lbl">Cycle time cut</div></div>
         <div class="impact-item"><div class="impact-num">$<b>88K</b></div><div class="impact-lbl">OEM alt. path</div></div>
         <div class="impact-item"><div class="impact-num"><b>20</b></div><div class="impact-lbl">Stations mounted</div></div>
-        <div class="impact-item"><div class="impact-num"><b>1000×</b></div><div class="impact-lbl">CFD speedup</div></div>
+        <div class="impact-item"><div class="impact-num"><b>25-part</b></div><div class="impact-lbl">Live-line validation</div></div>
       </div>
       <div class="about-badges">
         <span class="about-badge">HSF Scholar</span><span class="about-badge">Kessler Scholar</span><span class="about-badge">CSWA — SolidWorks</span>
@@ -454,10 +464,10 @@ footer p{font-size:12px;color:var(--text3)}
 <section id="skills">
   <div class="s-hdr fade"><div class="s-chip">Capabilities</div><h2 class="s-title">Technical Skills</h2></div>
   <div class="skills-grid">
-    <div class="skill-col fade"><div class="skill-col-title">Design &amp; CAD</div><div class="skill-items"><div class="skill-item">CATIA V5 / 3DEXPERIENCE</div><div class="skill-item">SolidWorks (CSWA)</div><div class="skill-item">AutoCAD / DWG</div><div class="skill-item">GD&amp;T / DFM / DFA</div><div class="skill-item">Fixtures &amp; EOAT</div><div class="skill-item">3D Printing &amp; Machining</div></div></div>
-    <div class="skill-col fade"><div class="skill-col-title">Data &amp; Programming</div><div class="skill-items"><div class="skill-item">Python (PyTorch, NumPy, Pandas)</div><div class="skill-item">MATLAB</div><div class="skill-item">C++ / Arduino</div><div class="skill-item">Root-cause analysis</div><div class="skill-item">Tolerance stacks</div><div class="skill-item">Linux</div></div></div>
-    <div class="skill-col fade"><div class="skill-col-title">Simulation &amp; Analysis</div><div class="skill-items"><div class="skill-item">ANSYS (FEA / CFD)</div><div class="skill-item">Physics-Informed Neural Networks</div><div class="skill-item">Thermodynamics</div><div class="skill-item">Numerical Methods</div></div></div>
-    <div class="skill-col fade"><div class="skill-col-title">Automation &amp; Controls</div><div class="skill-items"><div class="skill-item">FANUC / KUKA Teach Pendant</div><div class="skill-item">PLC / SCADA exposure (Allen-Bradley)</div><div class="skill-item">Pneumatics</div><div class="skill-item">Industrial sensors</div><div class="skill-item">Light curtains</div><div class="skill-item">Composite Fabrication</div></div></div>
+    <div class="skill-col fade"><div class="skill-col-title">Design &amp; Manufacturing</div><div class="skill-items"><div class="skill-item">CATIA V5 / 3DEXPERIENCE</div><div class="skill-item">SolidWorks (CSWA)</div><div class="skill-item">AutoCAD / DWG</div><div class="skill-item">GD&amp;T / DFM / DFA</div><div class="skill-item">Tolerance stacks</div><div class="skill-item">Fixtures &amp; EOAT</div><div class="skill-item">3D Printing &amp; Machining</div><div class="skill-item">Composite Fabrication</div></div></div>
+    <div class="skill-col fade"><div class="skill-col-title">Data &amp; Programming</div><div class="skill-items"><div class="skill-item">Python (PyTorch, NumPy, Pandas)</div><div class="skill-item">MATLAB</div><div class="skill-item">C++ / Arduino</div><div class="skill-item">Linux</div></div></div>
+    <div class="skill-col fade"><div class="skill-col-title">Simulation &amp; Analysis</div><div class="skill-items"><div class="skill-item">ANSYS (FEA / CFD)</div><div class="skill-item">Physics-Informed Neural Networks</div><div class="skill-item">Thermodynamics</div><div class="skill-item">Numerical Methods</div><div class="skill-item">Root-cause analysis</div></div></div>
+    <div class="skill-col fade"><div class="skill-col-title">Automation &amp; Controls</div><div class="skill-items"><div class="skill-item">FANUC / KUKA Teach Pendant</div><div class="skill-item">PLC / SCADA exposure (Allen-Bradley)</div><div class="skill-item">Pneumatics</div><div class="skill-item">Industrial sensors</div><div class="skill-item">Light curtains</div></div></div>
   </div>
 </section>
 
@@ -465,14 +475,14 @@ footer p{font-size:12px;color:var(--text3)}
   <div class="s-hdr fade"><div class="s-chip">Experience</div><h2 class="s-title">Work History</h2><p class="s-sub">Expanded detail on select roles — full timeline on my <a href="images/resume.pdf?v=2026-12-21" style="color:var(--accent);text-decoration:none">resume</a>.</p></div>
   <div class="exp-list">
     <div class="exp-card open fade" id="e0">
-      <button class="exp-hdr" type="button" aria-expanded="false" aria-controls="e0-body" onclick="toggleExp('e0')">
+      <h3 class="exp-h"><button class="exp-hdr" type="button" aria-expanded="false" aria-controls="e0-body" onclick="toggleExp('e0')">
         <span class="exp-main"><span class="exp-role">Manufacturing Equipment Engineer Co-Op</span><span class="exp-org">Tesla · Fremont, CA</span></span>
         <span class="exp-right"><span class="exp-date">Jan 2026 – Aug 2026</span><span class="exp-tog" aria-hidden="true">+</span></span>
-      </button>
-      <div class="exp-body" id="e0-body"><div class="exp-body-inner">
+      </button></h3>
+      <div class="exp-body" id="e0-body"><div class="exp-clip"><div class="exp-body-inner">
         <div class="exp-sub"><div class="exp-sub-title">Body in White Manufacturing</div><ul class="exp-buls">
-          <li>Redesigned bowl-feeder EOAT locating hardware to restore full 6-DOF constraint; carried design through machining, assembly, installation, and <strong>25-part live-line validation</strong> — now running in production.</li>
-          <li>Diagnosed clamp-misalignment faults on the same line; redesigned with weld-bead clearance chamfer, machined in-house, and installed — running in production.</li>
+          <li>Redesigned bowl-feeder EOAT locating hardware to restore full 6-DOF constraint; carried design through machining, assembly, installation, and <strong>25-part live-line validation</strong> — in production at roll-off.</li>
+          <li>Diagnosed clamp-misalignment faults on the same line; redesigned with weld-bead clearance chamfer, machined in-house, and installed — in production at roll-off.</li>
           <li>Partnered with senior engineers to cut station cycle time <strong>75s → 65s (13%)</strong> in a three-robot FANUC spot-weld sequence; reprogrammed an adjacent robot in teach mode and validated with maintenance.</li>
           <li>Reverse-engineered an OEM three-clamp fixture system at 8 production locations into CATIA V5 models and GD&amp;T drawings — in-house fabrication path vs. an approximately <strong>$88K OEM replacement</strong> and quoted 10-month lead time.</li>
         </ul></div>
@@ -483,29 +493,29 @@ footer p{font-size:12px;color:var(--text3)}
         <div class="exp-sub" style="margin-top:10px"><div class="exp-sub-title">Optimus Academy — Humanoid Robotics Training Facility</div><ul class="exp-buls">
           <li>Owned layout, equipment-tracking, and demolition-documentation for a planned 40-station training facility — <strong>21 contractor-ready AutoCAD layouts</strong> with 179 equipment callouts; proposed a station-ID tagging convention adopted in the field.</li>
         </ul></div>
-      </div></div>
+      </div></div></div>
     </div>
     <div class="exp-card fade" id="e1">
-      <button class="exp-hdr" type="button" aria-expanded="false" aria-controls="e1-body" onclick="toggleExp('e1')">
+      <h3 class="exp-h"><button class="exp-hdr" type="button" aria-expanded="false" aria-controls="e1-body" onclick="toggleExp('e1')">
         <span class="exp-main"><span class="exp-role">Undergraduate Researcher</span><span class="exp-org">Computational Mechanics &amp; AI Lab · WashU</span></span>
         <span class="exp-right"><span class="exp-date">May 2025 – Aug 2025</span><span class="exp-tog" aria-hidden="true">+</span></span>
-      </button>
-      <div class="exp-body" id="e1-body"><div class="exp-body-inner"><ul class="exp-buls" style="margin-top:14px">
+      </button></h3>
+      <div class="exp-body" id="e1-body"><div class="exp-clip"><div class="exp-body-inner"><ul class="exp-buls" style="margin-top:14px">
         <li>PINNs in PyTorch — <strong>1000× reduction</strong> in simulation time vs. traditional CFD.</li>
         <li>Translated Fortran solvers to Python with RK4 integrators and Newton iterations.</li>
         <li>Presented at WUSEF symposium.</li>
-      </ul></div></div>
+      </ul></div></div></div>
     </div>
     <div class="exp-card fade" id="e2">
-      <button class="exp-hdr" type="button" aria-expanded="false" aria-controls="e2-body" onclick="toggleExp('e2')">
+      <h3 class="exp-h"><button class="exp-hdr" type="button" aria-expanded="false" aria-controls="e2-body" onclick="toggleExp('e2')">
         <span class="exp-main"><span class="exp-role">Structures Engineer</span><span class="exp-org">WashU Design/Build/Fly · AIAA</span></span>
         <span class="exp-right"><span class="exp-date">Aug 2024 – Present</span><span class="exp-tog" aria-hidden="true">+</span></span>
-      </button>
-      <div class="exp-body" id="e2-body"><div class="exp-body-inner"><ul class="exp-buls" style="margin-top:14px">
+      </button></h3>
+      <div class="exp-body" id="e2-body"><div class="exp-clip"><div class="exp-body-inner"><ul class="exp-buls" style="margin-top:14px">
         <li>Composite structures in SolidWorks; ANSYS FEA for safety factors and minimum weight.</li>
         <li>Fabrication and destructive testing of composite prototypes.</li>
         <li>X-1 release mechanism and pylon system for multi-mission payload.</li>
-      </ul></div></div>
+      </ul></div></div></div>
     </div>
   </div>
 </section>
@@ -561,16 +571,17 @@ document.querySelectorAll('.exp-card').forEach(c=>
   c.querySelector('.exp-hdr').setAttribute('aria-expanded',c.classList.contains('open')));
 const navToggle=document.getElementById('navToggle');
 const navMenu=document.getElementById('navMenu');
-navToggle?.addEventListener('click',()=>{
-  const open=navMenu.classList.toggle('open');
+function setMenu(open){
+  navMenu.classList.toggle('open',open);
   navToggle.setAttribute('aria-expanded',open);
+  navToggle.setAttribute('aria-label',open?'Close menu':'Open menu');
   navToggle.textContent=open?'✕':'☰';
+}
+navToggle?.addEventListener('click',()=>setMenu(!navMenu.classList.contains('open')));
+navMenu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&navMenu.classList.contains('open')){setMenu(false);navToggle.focus();}
 });
-navMenu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  navMenu.classList.remove('open');
-  navToggle.setAttribute('aria-expanded','false');
-  navToggle.textContent='☰';
-}));
 
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const heroLayers=document.querySelectorAll('.home-hero-layer');
@@ -583,22 +594,43 @@ if(reduceMotion){
   });
   heroLayers.forEach((layer,i)=>layer.classList.toggle('is-active',i===0));
 }else if(heroLayers.length>1){
-  let heroIndex=0;
-  heroLayers[0].classList.add('is-active');
-  heroVideos.forEach(v=>{try{v.play();}catch(e){}});
-  setInterval(()=>{
-    heroLayers[heroIndex].classList.remove('is-active');
+  // Each clip restarts when it appears, so the launch and the flip are what visitors see.
+  const heroToggle=document.getElementById('heroToggle');
+  let heroIndex=0,heroTimer=null;
+  const playHero=()=>{const p=heroVideos[heroIndex].play();if(p)p.catch(()=>{});};
+  const nextHero=()=>{
+    const prev=heroIndex;
     heroIndex=(heroIndex+1)%heroLayers.length;
-    heroLayers[heroIndex].classList.add('is-active');
-  },3500);
+    heroVideos[heroIndex].currentTime=0;
+    playHero();
+    heroLayers.forEach((l,i)=>l.classList.toggle('is-active',i===heroIndex));
+    setTimeout(()=>{if(heroIndex!==prev)heroVideos[prev].pause();},700);
+  };
+  const setHero=on=>{
+    clearInterval(heroTimer);
+    if(on){playHero();heroTimer=setInterval(nextHero,3500);}
+    else heroVideos.forEach(v=>v.pause());
+    heroToggle.classList.toggle('is-paused',!on);
+    heroToggle.setAttribute('aria-label',(on?'Pause':'Play')+' background video');
+  };
+  heroToggle.addEventListener('click',()=>setHero(heroToggle.classList.contains('is-paused')));
+  setHero(true);
 }else if(heroLayers.length===1){
   heroLayers[0].classList.add('is-active');
 }
 
-const cfd=document.getElementById('cfdVideo');
-if(cfd&&reduceMotion){
-  cfd.removeAttribute('autoplay');cfd.pause();cfd.removeAttribute('loop');
-}
+document.querySelectorAll('.vid-toggle[data-video]').forEach(btn=>{
+  const v=btn.closest('.vid-wrap').querySelector('video');
+  const sync=()=>{
+    btn.classList.toggle('is-paused',v.paused);
+    btn.setAttribute('aria-label',(v.paused?'Play':'Pause')+' video: '+btn.dataset.video);
+  };
+  v.addEventListener('play',sync);
+  v.addEventListener('pause',sync);
+  btn.addEventListener('click',()=>{if(v.paused)v.play();else v.pause();});
+  if(reduceMotion){v.removeAttribute('autoplay');v.pause();}
+  sync();
+});
 
 const chips=document.querySelectorAll('.filter-chip');
 const cards=document.querySelectorAll('.proj-card');
